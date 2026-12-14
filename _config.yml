@@ -1,0 +1,4 @@
+# GitHub Pages: tych plików nie publikujemy na stronie
+exclude:
+  - propozycje
+  - README.md

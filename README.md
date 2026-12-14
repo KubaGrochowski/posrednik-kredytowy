@@ -16,7 +16,7 @@ Dopóki `FORM_ENDPOINT` zawiera `TWOJE_ID`, formularz informuje, że zgłoszenie
 | Placeholder | Na co zmienić |
 | --- | --- |
 | `kontakt@example.pl` | e-mail (zamień przed domeną) |
-| `www.example.pl` | domena |
+| `kubagrochowski.github.io/posrednik-kredytowy` | własna domena, gdy ją podłączysz |
 | `[Nazwa działalności]`, `[NIP]`, `[ulica i numer]`, `[kod pocztowy]` | dane firmy |
 | `[nr KNF]` | numer w rejestrze KNF |
 | `[okres przechowywania]` | polityka prywatności, np. 12 miesięcy |
@@ -44,5 +44,6 @@ Przycisk pauzy zatrzymuje ruch tła. Gdy ktoś ma w systemie wyłączone animacj
 
 - Sprawdź tekst „O mnie” i obie polityki. To wzory, polityki powinien przejrzeć prawnik.
 - Wyślij zgłoszenie testowe i sprawdź skrzynkę, także spam.
-- Nie publikuj strony z placeholderami: jest otwarta dla Google.
+- Strona działa na GitHub Pages: https://kubagrochowski.github.io/posrednik-kredytowy/
+- Na razie jest ukryta przed Google. Po uzupełnieniu danych zmień w `index.html` `noindex, follow` na `index, follow, max-image-preview:large`.
 - Po publikacji zgłoś `sitemap.xml` w Google Search Console.
