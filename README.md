@@ -15,10 +15,8 @@ Dopóki `FORM_ENDPOINT` zawiera `TWOJE_ID`, formularz informuje, że zgłoszenie
 
 | Placeholder | Na co zmienić |
 | --- | --- |
-| `[Imię Nazwisko]` | imię i nazwisko |
 | `[Miasto]` | miasto w mianowniku, np. Kraków |
 | `[Mieście]` | miasto w miejscowniku, np. Krakowie |
-| `000&nbsp;000&nbsp;000` i `+48000000000` | telefon wyświetlany i w linkach |
 | `kontakt@example.pl` | e-mail (zamień przed domeną) |
 | `www.example.pl` | domena |
 | `[X]`, `[Y]` | lata doświadczenia, liczba kredytów |
@@ -28,7 +26,7 @@ Dopóki `FORM_ENDPOINT` zawiera `TWOJE_ID`, formularz informuje, że zgłoszenie
 | `Przykładowy Bank` | jak `BANK_NAME`; tekst widoczny bez JavaScriptu |
 | `9:00–17:00` i `Mo-Fr 09:00-17:00` | godziny pracy (strona i dane strukturalne) |
 
-Tytuł strony zmieści się w 60 znakach, jeśli miasto i nazwisko mają razem do 17 znaków.
+Tytuł strony zmieści się w 60 znakach, jeśli nazwa miasta ma do 5 znaków; przy dłuższej skróć go, np. usuń „– kredyt hipoteczny”.
 
 ## 3. Zdjęcia w folderze `img`
 
