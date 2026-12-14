@@ -11,6 +11,8 @@
   const marks = [...menu.querySelectorAll('a')].map((link) => [link, document.querySelector(link.hash)]);
   const panels = [...document.querySelectorAll('[data-panel]')];
   const hero = $('start');
+  const route = $('trasa');
+  const stops = [...route.querySelectorAll('li')];
   const photo = document.querySelector('.pic img');
 
   const onScroll = () => {
@@ -32,6 +34,14 @@
       panel.style.setProperty('--in', Math.min(1, Math.max(0, (view - box.top) / (view * 0.62))).toFixed(3));
       panel.style.setProperty('--out', Math.min(1, Math.max(0, (view * 0.45 - box.bottom) / (view * 0.45))).toFixed(3));
     });
+    // tramwaj zjeżdża po torze i zapala kolejne etapy
+    const rail = route.firstElementChild.getBoundingClientRect();
+    const line = view * 0.62;
+    route.style.setProperty('--p', Math.min(1, Math.max(0, (line - rail.top) / rail.height)).toFixed(4));
+    stops.forEach((stop) => {
+      const place = stop.getBoundingClientRect();
+      stop.classList.toggle('on', place.top + place.height / 2 < line + 12);
+    });
     const box = photo.getBoundingClientRect();
     if (box.bottom > 0 && box.top < view) photo.style.setProperty('--y', `${((box.top + box.height / 2) / view - 0.5) * -34}px`);
   };
@@ -50,29 +60,7 @@
   strip.innerHTML += strip.innerHTML;
   strip.innerHTML += strip.innerHTML;
 
-  /* ---------- Karuzela etapów z tramwajem na torze ---------- */
-  const track = $('etapy');
-  const rail = $('tor');
-  const [prev, next] = [$('wstecz'), $('dalej')];
-  const step = (dir) => track.scrollBy({ left: dir * (track.firstElementChild.offsetWidth + 20), behavior: CALM ? 'auto' : 'smooth' });
-  const onTrack = () => {
-    const max = track.scrollWidth - track.clientWidth;
-    prev.disabled = track.scrollLeft < 8;
-    next.disabled = track.scrollLeft > max - 8;
-    rail.style.setProperty('--p', max > 0 ? (track.scrollLeft / max).toFixed(3) : 1);
-  };
-  prev.addEventListener('click', () => step(-1));
-  next.addEventListener('click', () => step(1));
-  track.addEventListener('keydown', (event) => {
-    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
-    event.preventDefault();
-    step(event.key === 'ArrowRight' ? 1 : -1);
-  });
-  track.addEventListener('scroll', onTrack, { passive: true });
-  addEventListener('resize', onTrack);
-
   onScroll();
-  onTrack();
 
   /* ---------- Zatrzymanie ruchu ---------- */
   const pause = $('pauza');

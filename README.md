@@ -36,7 +36,7 @@ Dopóki `FORM_ENDPOINT` zawiera `TWOJE_ID`, formularz informuje, że zgłoszenie
 | Plik | Co robi |
 | --- | --- |
 | `miasto.js` | żyjące miasto na starcie i ulica nad stopką (canvas) |
-| `ruch.js` | przejścia między sekcjami, wejścia elementów, karuzela |
+| `ruch.js` | przejścia między sekcjami, wejścia elementów, lista etapów z tramwajem |
 
 Przycisk pauzy zatrzymuje ruch tła. Gdy ktoś ma w systemie wyłączone animacje, strona jest nieruchoma i w pełni czytelna.
 
