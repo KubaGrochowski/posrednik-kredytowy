@@ -62,7 +62,7 @@ form.addEventListener('submit', async (event) => {
   }
 
   button.disabled = true;
-  setLabel(button, 'Wysyłam…');
+  button.textContent = 'Wysyłam…';
   try {
     const response = await fetch(endpoint, {
       method: 'POST',
@@ -72,11 +72,10 @@ form.addEventListener('submit', async (event) => {
     if (!response.ok) throw new Error(response.status);
     form.reset();
     show('Zapytanie wysłane. Oddzwonię na podany numer.', false);
-    toast('Zapytanie wysłane.');
   } catch {
     show('Nie udało się wysłać zapytania. Spróbuj ponownie albo zadzwoń: 000 000 000.', true);
   } finally {
     button.disabled = false;
-    setLabel(button, 'Wyślij zapytanie');
+    button.textContent = 'Wyślij zapytanie';
   }
 });
