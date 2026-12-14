@@ -2,224 +2,283 @@
 <html lang="pl">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Pośrednik kredytowy – kredyt na mieszkanie | Jan Kowalski</title>
-  <meta name="description" content="Kupujesz mieszkanie na kredyt? Pośrednik kredytowy Jan Kowalski pomoże Ci z dokumentami, wnioskiem i rachunkiem w Przykładowym Banku. Zostaw zapytanie.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pośrednik kredytowy [Miasto] – kredyt hipoteczny | [Imię Nazwisko]</title>
+  <meta name="description" content="Kredyt hipoteczny [Miasto]: pośrednik kredytowy przeprowadzi Cię od analizy zdolności do podpisania umowy. Umów bezpłatną konsultację.">
   <link rel="canonical" href="https://www.example.pl/">
-  <!-- Wersja testowa. Przed startem zamień na: index, follow, max-image-preview:large -->
-  <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#a9c7ff">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#F7F5F0">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pl_PL">
+  <meta property="og:site_name" content="[Imię Nazwisko] – pośrednik kredytowy">
   <meta property="og:url" content="https://www.example.pl/">
-  <meta property="og:title" content="Pośrednik kredytowy – kredyt na mieszkanie | Jan Kowalski">
-  <meta property="og:description" content="Pomoc z dokumentami, wnioskiem kredytowym i rachunkiem w Przykładowym Banku.">
-  <meta property="og:image" content="https://www.example.pl/og.png">
+  <meta property="og:title" content="Pośrednik kredytowy [Miasto] – kredyt hipoteczny">
+  <meta property="og:description" content="Pomoc w uzyskaniu kredytu hipotecznego na mieszkanie, od analizy zdolności do podpisania umowy.">
+  <meta property="og:image" content="https://www.example.pl/img/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kredyt hipoteczny na mieszkanie. Pośrednik kredytowy.">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pośrednik kredytowy [Miasto] – kredyt hipoteczny">
+  <meta name="twitter:description" content="Pomoc w uzyskaniu kredytu hipotecznego na mieszkanie, od analizy zdolności do podpisania umowy.">
+  <meta name="twitter:image" content="https://www.example.pl/img/og.png">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Serif:wght@500&family=Inter:wght@400..600&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js')</script>
   <script src="script.js" defer></script>
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "FinancialService",
-    "@id": "https://www.example.pl/#firma",
-    "name": "Jan Kowalski – pośrednik kredytowy",
-    "description": "Pośrednictwo w kredytach na zakup mieszkania i rachunkach bankowych we współpracy z Przykładowym Bankiem.",
-    "url": "https://www.example.pl/",
-    "image": "https://www.example.pl/og.png",
-    "telephone": "+48000000000",
-    "email": "kontakt@example.pl",
-    "areaServed": { "@type": "Country", "name": "Polska" },
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "Kredyty i rachunki",
-      "itemListElement": [
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Kredyt na mieszkanie" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Rachunek bankowy" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Kredyt na mieszkanie z rachunkiem" } }
-      ]
-    }
+    "@graph": [
+      {
+        "@type": "FinancialService",
+        "@id": "https://www.example.pl/#firma",
+        "name": "[Imię Nazwisko] – pośrednik kredytowy",
+        "legalName": "[Nazwa działalności]",
+        "description": "Pośrednik kredytowy: kredyt hipoteczny na mieszkanie, refinansowanie kredytu i rachunki bankowe.",
+        "url": "https://www.example.pl/",
+        "image": "https://www.example.pl/img/og.png",
+        "telephone": "+48000000000",
+        "email": "kontakt@example.pl",
+        "taxID": "[NIP]",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "[ulica i numer]",
+          "postalCode": "[kod pocztowy]",
+          "addressLocality": "[Miasto]",
+          "addressCountry": "PL"
+        },
+        "areaServed": { "@type": "City", "name": "[Miasto]" },
+        "openingHours": "Mo-Fr 09:00-17:00",
+        "employee": { "@id": "https://www.example.pl/#doradca" },
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Oferta",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Kredyt hipoteczny na zakup mieszkania" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Refinansowanie kredytu hipotecznego" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Konto osobiste i rachunek oszczędnościowy" } }
+          ]
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.example.pl/#doradca",
+        "name": "[Imię Nazwisko]",
+        "jobTitle": "Pośrednik kredytowy",
+        "image": "https://www.example.pl/img/doradca.webp",
+        "worksFor": { "@id": "https://www.example.pl/#firma" }
+      }
+    ]
   }
   </script>
 </head>
 <body>
-  <a class="skip" href="#start">Przejdź do treści</a>
+  <a class="skip" href="#tresc">Przejdź do treści</a>
 
-  <main>
-  <div class="sky">
-    <svg class="city" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <path fill="#97baf9" d="M0 420V210h150v-60h130v110h120V90h170v150h130V130h60l50-50 50 50v130h150V60h180v140h110v-70h150v90h150v200z"/>
-      <path fill="#7fa6f2" d="M0 420V310h90v-90h160v120h110V190h60l60-55 60 55v140h170v-80h180v60h120V170h170v150h130v-80h140v60h150v120z"/>
-    </svg>
-    <header class="wrap top">
-      <a class="brand" href="#start"><strong>Jan Kowalski</strong><span>Pośrednik kredytowy</span></a>
-      <nav aria-label="Główna nawigacja">
-        <a href="#o-mnie">O mnie</a>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="#start"><strong>[Imię Nazwisko]</strong> <span>Pośrednik kredytowy</span></a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i><i></i></button>
+      <nav id="menu" aria-label="Główna nawigacja">
+        <a href="#o-mnie">O&nbsp;mnie</a>
         <a href="#oferta">Oferta</a>
-        <a href="#formularz">Formularz</a>
+        <a href="#kontakt">Kontakt</a>
+        <a class="btn" href="#kontakt">Umów bezpłatną konsultację</a>
       </nav>
-      <a class="tel" href="tel:+48000000000">000 000 000</a>
-    </header>
+    </div>
+  </header>
 
-    <section class="wrap hero" id="start">
-      <div class="pitch">
-        <h1>Kredyt na mieszkanie z&nbsp;pomocą pośrednika</h1>
-        <p class="lead">Kupujesz mieszkanie i potrzebujesz kredytu? Przygotuję z&nbsp;Tobą dokumenty i wniosek do Przykładowego Banku. Pomogę też założyć rachunek do spłaty rat.</p>
-        <div class="cta">
-          <a class="btn" href="#formularz">Wypełnij formularz</a>
-          <a class="btn btn-soft" href="#oferta">Zobacz 3 oferty</a>
+  <main id="tresc" tabindex="-1">
+    <section class="hero" id="start" aria-labelledby="h-start">
+      <div class="wrap hero-grid">
+        <div>
+          <h1 id="h-start">Kredyt hipoteczny na mieszkanie w&nbsp;[Mieście] – bez stresu i&nbsp;papierologii</h1>
+          <p class="lead">Przeprowadzę Cię przez cały proces, od wniosku do podpisania umowy. Policzymy zdolność, przygotujemy dokumenty i&nbsp;omówimy każdy koszt, zanim podejmiesz decyzję.</p>
+          <div class="actions">
+            <a class="btn" href="#oferta">Wybierz ofertę</a>
+            <a class="btn btn-line" href="tel:+48000000000">Zadzwoń: <span class="num">000&nbsp;000&nbsp;000</span></a>
+          </div>
         </div>
+        <figure class="photo">
+          <img src="img/doradca.webp" width="800" height="880" alt="[Imię Nazwisko], pośrednik kredytowy w [Mieście]" fetchpriority="high">
+          <figcaption><strong>[Imię Nazwisko]</strong><span>Rejestr KNF: <span class="num">[nr KNF]</span></span></figcaption>
+        </figure>
       </div>
-      <div class="block">
-        <h2>Od rozmowy do wypłaty kredytu</h2>
-        <p>Każde piętro to jeden etap. Światło pali się u tego, kto wtedy działa.</p>
-        <ol>
-            <li><span>Rozmowa o planach</span><b>Ty</b><b>Ja</b><i></i></li>
-            <li><span>Zebranie dokumentów</span><b>Ty</b><b>Ja</b><i></i></li>
-            <li><span>Wniosek kredytowy</span><b>Ty</b><b>Ja</b><i></i></li>
-            <li><span>Analiza i decyzja</span><i></i><i></i><b>Bank</b></li>
-            <li><span>Umowa kredytowa</span><b>Ty</b><b>Ja</b><b>Bank</b></li>
-            <li><span>Akt notarialny</span><b>Ty</b><i></i><i></i></li>
-            <li><span>Wypłata kredytu</span><i></i><i></i><b>Bank</b></li>
+      <div class="wrap">
+        <ul class="trust">
+          <li>[X] lat doświadczenia</li>
+          <li>[Y] zrealizowanych kredytów</li>
+          <li>Bezpłatna konsultacja</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section white" id="o-mnie" aria-labelledby="h-o-mnie">
+      <div class="wrap">
+        <div class="about" data-reveal>
+          <img src="img/o-mnie.webp" width="880" height="660" alt="[Imię Nazwisko] podczas rozmowy o kredycie hipotecznym" loading="lazy">
+          <div class="prose">
+            <h2 id="h-o-mnie">O&nbsp;mnie</h2>
+            <p>Nazywam się [Imię Nazwisko] i&nbsp;pomagam zrozumieć kredyt, zanim go podpiszesz. Pracuję jako pośrednik kredytowy w&nbsp;[Mieście] i&nbsp;okolicach.</p>
+            <p>Zaczynam od liczb: dochodów, wkładu własnego i&nbsp;miesięcznych wydatków. Dopiero potem rozmawiamy o&nbsp;wniosku. Jeśli zdolność kredytowa jest za niska, mówię o&nbsp;tym od razu i&nbsp;pokazuję, co można poprawić.</p>
+            <p>Współpracuję z&nbsp;jednym bankiem: <span data-bank>Przykładowy Bank</span>. Nie porównuję więc ofert całego rynku, za to dokładnie znam jego procedury, wymagane dokumenty i&nbsp;terminy. Pomagam też przy refinansowaniu kredytu oraz zakładaniu rachunków bankowych.</p>
+          </div>
+        </div>
+
+        <h3 class="steps-title" id="h-kroki">Jak wygląda współpraca</h3>
+        <ol class="steps" aria-labelledby="h-kroki" data-reveal>
+          <li><h4>Rozmowa i&nbsp;analiza zdolności</h4><p>Sprawdzamy dochody, zobowiązania i&nbsp;wkład własny.</p></li>
+          <li><h4>Dobór oferty</h4><p>Omawiamy kwotę, okres spłaty, oprocentowanie i&nbsp;koszty.</p></li>
+          <li><h4>Kompletowanie dokumentów</h4><p>Dostajesz listę, a&nbsp;ja sprawdzam komplet przed złożeniem.</p></li>
+          <li><h4>Podpisanie umowy</h4><p>Czytamy umowę razem i&nbsp;wyjaśniam każdy zapis.</p></li>
         </ol>
       </div>
     </section>
-  </div>
 
-    <section class="section" id="o-mnie">
-      <div class="wrap about">
-        <div class="prose">
-          <h2>O mnie</h2>
-          <p class="big">Nazywam się Jan Kowalski. Jestem pośrednikiem i pomagam osobom, które kupują mieszkanie na kredyt.</p>
-          <p>Zaczynam od rozmowy: jakie mieszkanie chcesz kupić, ile masz wkładu własnego i jak zarabiasz. Potem dostajesz ode mnie listę dokumentów i sprawdzam je, zanim trafią do banku.</p>
-          <p>Współpracuję z jednym bankiem, Przykładowym Bankiem. Nie porównuję więc ofert całego rynku. Tłumaczę za to dokładnie warunki tego jednego banku, także te zapisane drobnym drukiem.</p>
-        </div>
-        <dl class="facts">
-          <div><dt>Zakres</dt><dd>Kredyty na mieszkanie i rachunki</dd></div>
-          <div><dt>Bank</dt><dd>Przykładowy Bank</dd></div>
-          <div><dt>Telefon</dt><dd><a href="tel:+48000000000">000 000 000</a></dd></div>
-          <div><dt>E-mail</dt><dd><a href="mailto:kontakt@example.pl">kontakt@example.pl</a></dd></div>
-          <div><dt>Wpis do rejestru KNF</dt><dd>nr do uzupełnienia</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <section class="section offers-band" id="oferta">
+    <section class="section" id="oferta" aria-labelledby="h-oferta">
       <div class="wrap">
-        <h2>Oferta</h2>
-        <p class="intro">Wybierz to, czego potrzebujesz. Konkretne warunki poznasz po rozmowie, bo zależą od Twojej sytuacji i decyzji banku.</p>
-        <div class="offers">
-          <article>
-            <div><p class="no">Oferta 1</p>
-            <h3>Kredyt na mieszkanie</h3>
-            <p>Dla osób, które mają już rachunek i szukają finansowania zakupu.</p></div>
-            <ul>
-              <li>Wstępne omówienie zdolności kredytowej</li>
-              <li>Lista dokumentów i ich sprawdzenie</li>
-              <li>Przygotowanie wniosku do banku</li>
-              <li>Omówienie umowy przed podpisem</li>
-            </ul>
-            <a class="btn btn-line" href="#formularz" data-offer="1">Wybierz ofertę 1</a>
+        <div class="head">
+          <h2 id="h-oferta">Oferta</h2>
+          <p>Wybierz temat rozmowy. Warunki poznasz na konsultacji, bo zależą od Twojej sytuacji i&nbsp;decyzji banku.</p>
+        </div>
+        <div class="cards">
+          <article class="card" data-reveal>
+            <p class="no">01</p>
+            <h3>Kredyt hipoteczny na zakup mieszkania</h3>
+            <dl class="rows">
+              <div><dt>Rynek</dt><dd>pierwotny i&nbsp;wtórny</dd></div>
+              <div><dt>Zdolność kredytowa</dt><dd>analiza</dd></div>
+              <div><dt>Wkład własny</dt><dd>pomoc</dd></div>
+              <div><dt>Dokumenty</dt><dd>lista i&nbsp;kontrola</dd></div>
+            </dl>
+            <a class="btn btn-line" href="#kontakt" data-offer="01" aria-label="Wybieram tę ofertę: 01, kredyt hipoteczny na zakup mieszkania">Wybieram tę ofertę</a>
           </article>
-          <article>
-            <div><p class="no">Oferta 2</p>
-            <h3>Rachunek bankowy</h3>
-            <p>Dla osób, które chcą założyć konto do codziennych płatności.</p></div>
-            <ul>
-              <li>Dobór rachunku do Twoich potrzeb</li>
-              <li>Omówienie opłat i warunków</li>
-              <li>Pomoc przy wniosku o konto</li>
-              <li>Wskazówki, jak przenieść płatności</li>
-            </ul>
-            <a class="btn btn-line" href="#formularz" data-offer="2">Wybierz ofertę 2</a>
+          <article class="card" data-reveal>
+            <p class="no">02</p>
+            <h3>Refinansowanie kredytu hipotecznego</h3>
+            <dl class="rows">
+              <div><dt>Obecna umowa</dt><dd>analiza</dd></div>
+              <div><dt>Kredyt</dt><dd>przeniesienie</dd></div>
+              <div><dt>Cel</dt><dd>obniżenie raty</dd></div>
+              <div><dt>Koszty zmiany</dt><dd>wyliczenie</dd></div>
+            </dl>
+            <a class="btn btn-line" href="#kontakt" data-offer="02" aria-label="Wybieram tę ofertę: 02, refinansowanie kredytu hipotecznego">Wybieram tę ofertę</a>
           </article>
-          <article>
-            <div><p class="no">Oferta 3</p>
-            <h3>Kredyt z rachunkiem</h3>
-            <p>Dla osób, które chcą załatwić zakup mieszkania i konto do spłaty razem.</p></div>
-            <ul>
-              <li>Cały zakres oferty 1 i oferty 2</li>
-              <li>Jeden komplet dokumentów</li>
-              <li>Rachunek gotowy do spłaty rat</li>
-              <li>Jedna osoba do kontaktu</li>
-            </ul>
-            <a class="btn btn-line" href="#formularz" data-offer="3">Wybierz ofertę 3</a>
+          <article class="card" data-reveal>
+            <p class="no">03</p>
+            <h3>Konto osobiste i&nbsp;rachunek oszczędnościowy</h3>
+            <dl class="rows">
+              <div><dt>Bank</dt><dd data-bank>Przykładowy Bank</dd></div>
+              <div><dt>Rachunek</dt><dd>pomoc w&nbsp;założeniu</dd></div>
+              <div><dt>Obsługa kredytu</dt><dd>konto do rat</dd></div>
+              <div><dt>Opłaty</dt><dd>omówienie</dd></div>
+            </dl>
+            <a class="btn btn-line" href="#kontakt" data-offer="03" aria-label="Wybieram tę ofertę: 03, konto osobiste i rachunek oszczędnościowy">Wybieram tę ofertę</a>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section night" id="formularz">
+    <section class="section white" id="kontakt" aria-labelledby="h-kontakt">
       <div class="wrap contact">
-        <div class="prose">
-          <h2>Formularz</h2>
-          <p class="big">Zostaw numer, a oddzwonię i omówimy kolejne kroki.</p>
-          <p>Nie podawaj tu numeru PESEL, numeru dowodu ani danych rachunku. Na tym etapie nie są potrzebne.</p>
-          <p>Wolisz zadzwonić? <a href="tel:+48000000000">000 000 000</a></p>
-        </div>
+        <div>
+          <h2 id="h-kontakt">Umów bezpłatną konsultację</h2>
+          <noscript><p class="notice">Formularz wymaga włączonego JavaScriptu. Zadzwoń: <a href="tel:+48000000000">000&nbsp;000&nbsp;000</a>.</p></noscript>
 
-        <!-- W action wpisz adres z Formspree: https://formspree.io/f/TWOJE_ID -->
-        <form id="form" action="" method="post">
-          <input type="hidden" name="_subject" value="Nowe zapytanie ze strony">
-          <fieldset aria-describedby="e-oferta">
-            <legend>Wybierz ofertę</legend>
-            <div class="seg">
-            <label class="opt"><input type="radio" name="oferta" value="Oferta 1 – Kredyt na mieszkanie" data-offer-input="1" required><span><b>Oferta 1</b> Kredyt na mieszkanie</span></label>
-            <label class="opt"><input type="radio" name="oferta" value="Oferta 2 – Rachunek bankowy" data-offer-input="2"><span><b>Oferta 2</b> Rachunek bankowy</span></label>
-            <label class="opt"><input type="radio" name="oferta" value="Oferta 3 – Kredyt z rachunkiem" data-offer-input="3"><span><b>Oferta 3</b> Kredyt z rachunkiem</span></label>
-            </div>
-            <p class="err" id="e-oferta"></p>
-          </fieldset>
-          <div class="field">
-            <label for="imie">Imię i nazwisko</label>
-            <input id="imie" name="imie" autocomplete="name" required maxlength="100" aria-describedby="e-imie">
-            <p class="err" id="e-imie"></p>
-          </div>
-          <div class="two">
+          <!-- Adres wysyłki ustawia stała FORM_ENDPOINT w script.js -->
+          <form id="form" method="post">
+            <p class="hint">Pola z&nbsp;gwiazdką (<span class="req">*</span>) są wymagane.</p>
+            <fieldset aria-describedby="e-oferta">
+              <legend>Wybór oferty <span class="req">*</span></legend>
+              <div class="tiles">
+                <label class="tile"><input type="radio" name="oferta" value="01 – Kredyt hipoteczny na zakup mieszkania" data-no="01" required><span><b>01</b> Kredyt na zakup mieszkania</span></label>
+                <label class="tile"><input type="radio" name="oferta" value="02 – Refinansowanie kredytu hipotecznego" data-no="02" required><span><b>02</b> Refinansowanie kredytu</span></label>
+                <label class="tile"><input type="radio" name="oferta" value="03 – Konto osobiste i rachunek oszczędnościowy" data-no="03" required><span><b>03</b> Konto i&nbsp;rachunek oszczędnościowy</span></label>
+              </div>
+              <p class="err" id="e-oferta"></p>
+            </fieldset>
+
             <div class="field">
-              <label for="telefon">Telefon</label>
-              <input id="telefon" name="telefon" type="tel" autocomplete="tel" required maxlength="20" aria-describedby="e-telefon">
+              <label for="imie">Imię <span class="req">*</span></label>
+              <input id="imie" name="imie" type="text" autocomplete="given-name" maxlength="80" required aria-describedby="e-imie">
+              <p class="err" id="e-imie"></p>
+            </div>
+            <div class="field">
+              <label for="telefon">Telefon <span class="req">*</span></label>
+              <input class="num" id="telefon" name="telefon" type="tel" autocomplete="tel" maxlength="20" required aria-describedby="e-telefon">
               <p class="err" id="e-telefon"></p>
             </div>
             <div class="field">
-              <label for="email">E-mail <small>(opcjonalnie)</small></label>
-              <input id="email" name="email" type="email" autocomplete="email" maxlength="150" aria-describedby="e-email">
+              <label for="email">E-mail <span class="req">*</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="150" required aria-describedby="e-email">
               <p class="err" id="e-email"></p>
             </div>
+            <div class="field">
+              <label for="kwota">Szacowana kwota kredytu (zł)</label>
+              <div class="money"><input class="num" id="kwota" name="kwota" type="text" inputmode="numeric" autocomplete="off" placeholder="350&nbsp;000"><span aria-hidden="true">zł</span></div>
+            </div>
+            <div class="field wide">
+              <label for="wiadomosc">Wiadomość</label>
+              <textarea id="wiadomosc" name="wiadomosc" rows="4" maxlength="2000" aria-describedby="h-wiadomosc"></textarea>
+              <p class="hint" id="h-wiadomosc">Nie podawaj numeru PESEL, dowodu ani rachunku.</p>
+            </div>
+            <div class="trap" aria-hidden="true"><label>Nie wypełniaj <input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+            <div class="wide">
+              <div class="check">
+                <input id="zgoda" name="zgoda" type="checkbox" value="tak" required aria-describedby="e-zgoda">
+                <label for="zgoda">Wyrażam zgodę na przetwarzanie moich danych osobowych w&nbsp;celu kontaktu i&nbsp;umówienia konsultacji. Szczegóły: <a href="polityka-prywatnosci.html">polityka prywatności</a>.&nbsp;<span class="req">*</span></label>
+              </div>
+              <p class="err" id="e-zgoda"></p>
+            </div>
+            <div class="wide">
+              <button class="btn" type="submit">Wyślij zgłoszenie</button>
+              <p class="status" id="status" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+
+          <div class="done" id="done" role="status" tabindex="-1" hidden>
+            <h3>Zgłoszenie wysłane</h3>
+            <p>Dziękuję. Oddzwonię w&nbsp;godzinach pracy i&nbsp;ustalimy termin bezpłatnej konsultacji.</p>
           </div>
-          <div class="field">
-            <label for="wiadomosc">Wiadomość <small>(opcjonalnie)</small></label>
-            <textarea id="wiadomosc" name="wiadomosc" rows="4" maxlength="2000"></textarea>
-          </div>
-          <div class="trap" aria-hidden="true"><label>Nie wypełniaj <input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
-          <div class="field">
-            <label class="check"><input id="zgoda" name="zgoda" type="checkbox" value="tak" required aria-describedby="e-zgoda"><span>Zgadzam się na kontakt telefoniczny lub mailowy w sprawie tego zapytania.</span></label>
-            <p class="err" id="e-zgoda"></p>
-          </div>
-          <button class="btn btn-full" type="submit">Wyślij zapytanie</button>
-          <p class="status" id="status" role="status"></p>
-          <details>
-            <summary>Jak przetwarzam Twoje dane</summary>
-            <p>Administratorem danych jest Jan Kowalski (adres i NIP do uzupełnienia). Dane z formularza służą do odpowiedzi na zapytanie. Wiadomości z formularza przekazuje mi usługa Formspree (Formspree, Inc., USA). Możesz w każdej chwili wycofać zgodę, poprosić o dostęp do danych, ich poprawienie lub usunięcie, pisząc na kontakt@example.pl. Masz też prawo do skargi do Prezesa UODO.</p>
-          </details>
-        </form>
+        </div>
+
+        <aside class="card details" aria-labelledby="h-dane">
+          <h3 id="h-dane">Dane kontaktowe</h3>
+          <dl class="rows">
+            <div><dt>Telefon</dt><dd><a class="num" href="tel:+48000000000" data-phone>000&nbsp;000&nbsp;000</a></dd></div>
+            <div><dt>E-mail</dt><dd><a href="mailto:kontakt@example.pl">kontakt@example.pl</a></dd></div>
+            <div><dt>Adres</dt><dd>[ulica i numer], [kod pocztowy] [Miasto]</dd></div>
+            <div><dt>Obszar</dt><dd>[Miasto] i&nbsp;okolice</dd></div>
+            <div><dt>Pon.–pt.</dt><dd class="num">9:00–17:00</dd></div>
+          </dl>
+        </aside>
       </div>
     </section>
   </main>
 
-  <footer>
+  <footer class="foot">
     <div class="wrap">
-      <p><strong>Jan Kowalski, pośrednik kredytowy</strong><br>NIP i adres do uzupełnienia</p>
-      <p>Treści na stronie mają charakter informacyjny i nie są ofertą w rozumieniu art. 66 Kodeksu cywilnego. Decyzję o przyznaniu kredytu i jego warunkach podejmuje Przykładowy Bank.</p>
+      <div class="foot-grid">
+        <p><strong>[Nazwa działalności]</strong><br>[ulica i numer], [kod pocztowy] [Miasto]<br>NIP <span class="num">[NIP]</span></p>
+        <div>
+          <p>Pośrednik kredytowy wpisany do Rejestru Pośredników Kredytu Hipotecznego KNF pod nr <span class="num">[nr KNF]</span>. Działa jako powiązany pośrednik kredytowy na rzecz <span data-bank>Przykładowy Bank</span>.</p>
+          <p>Treści na stronie mają charakter informacyjny i&nbsp;nie stanowią oferty w&nbsp;rozumieniu Kodeksu cywilnego. Decyzję o&nbsp;udzieleniu kredytu podejmuje bank.</p>
+        </div>
+      </div>
+      <div class="foot-end">
+        <p>© <span data-year>2026</span> [Imię Nazwisko]</p>
+        <ul>
+          <li><a href="polityka-prywatnosci.html">Polityka prywatności</a></li>
+          <li><a href="polityka-cookies.html">Polityka cookies</a></li>
+        </ul>
+      </div>
     </div>
   </footer>
 </body>

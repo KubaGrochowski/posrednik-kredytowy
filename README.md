@@ -2,37 +2,46 @@
 
 Statyczna strona: wgraj pliki na dowolny hosting (bez `.claude` i `README.md`).
 
-## Do podmiany przed publikacją
+## 1. Stałe w `script.js`
 
-Użyj „znajdź i zamień” w całym folderze:
-
-| Teraz | Na co |
+| Stała | Na co zmienić |
 | --- | --- |
-| `Jan Kowalski` | imię i nazwisko klienta |
-| `Przykładowy Bank` (także `Przykładowym Bankiem`, `Przykładowym Banku`, `Przykładowego Banku`) | nazwa banku |
-| `000 000 000` i `+48000000000` | telefon |
+| `BANK_NAME` | nazwa banku w mianowniku; wstawia się wszędzie na stronie |
+| `FORM_ENDPOINT` | adres formularza, np. `https://formspree.io/f/abcd1234` |
+
+Dopóki `FORM_ENDPOINT` zawiera `TWOJE_ID`, formularz informuje, że zgłoszenie nie zostało wysłane.
+
+## 2. „Znajdź i zamień” w całym folderze
+
+| Placeholder | Na co zmienić |
+| --- | --- |
+| `[Imię Nazwisko]` | imię i nazwisko |
+| `[Miasto]` | miasto w mianowniku, np. Kraków |
+| `[Mieście]` | miasto w miejscowniku, np. Krakowie |
+| `000&nbsp;000&nbsp;000` i `+48000000000` | telefon wyświetlany i w linkach |
 | `kontakt@example.pl` | e-mail (zamień przed domeną) |
-| `www.example.pl` | domena (HTML, `robots.txt`, `sitemap.xml`) |
-| `do uzupełnienia` | numer w rejestrze KNF, NIP, adres |
+| `www.example.pl` | domena |
+| `[X]`, `[Y]` | lata doświadczenia, liczba kredytów |
+| `[Nazwa działalności]`, `[NIP]`, `[ulica i numer]`, `[kod pocztowy]` | dane firmy |
+| `[nr KNF]` | numer w rejestrze KNF |
+| `[okres przechowywania]` | polityka prywatności, np. 12 miesięcy |
+| `Przykładowy Bank` | jak `BANK_NAME`; tekst widoczny bez JavaScriptu |
+| `9:00–17:00` i `Mo-Fr 09:00-17:00` | godziny pracy (strona i dane strukturalne) |
 
-`og.png` (obrazek przy udostępnianiu linku) zawiera nazwisko, więc też wymaga podmiany.
+Tytuł strony zmieści się w 60 znakach, jeśli miasto i nazwisko mają razem do 17 znaków.
 
-## Podłączenie formularza (Formspree)
+## 3. Zdjęcia w folderze `img`
 
-1. Załóż konto na https://formspree.io, najlepiej na e-mail klienta, i potwierdź adres.
-2. Utwórz nowy formularz i skopiuj jego adres: `https://formspree.io/f/TWOJE_ID`.
-3. W `index.html` wpisz go w `<form id="form" action="">`.
-4. Wyślij zgłoszenie testowe i sprawdź skrzynkę, także spam.
+| Plik | Wymiary |
+| --- | --- |
+| `doradca.webp` | 800 × 880, portret |
+| `o-mnie.webp` | 880 × 660, np. przy biurku |
 
-Dopóki `action` jest puste, strona informuje, że zapytanie nie zostało wysłane.
+`og.png` nie zawiera danych klienta i może zostać.
 
-## SEO lokalne
+## 4. Przed publikacją
 
-Dopisz miasto w `<title>`, opisie, nagłówku H1 i `areaServed` w danych strukturalnych.
-Po publikacji zgłoś `sitemap.xml` w Google Search Console.
-
-## Wersja testowa
-
-Strona ma teraz `noindex`, żeby Google nie pokazywał danych zastępczych.
-Przed startem zmień w `index.html` znacznik `robots` na `index, follow, max-image-preview:large`.
-Bez tego strona nie pojawi się w wynikach wyszukiwania.
+- Sprawdź tekst „O mnie” i obie polityki. To wzory, polityki powinien przejrzeć prawnik.
+- Wyślij zgłoszenie testowe i sprawdź skrzynkę, także spam.
+- Nie publikuj strony z placeholderami: jest otwarta dla Google.
+- Po publikacji zgłoś `sitemap.xml` w Google Search Console.
