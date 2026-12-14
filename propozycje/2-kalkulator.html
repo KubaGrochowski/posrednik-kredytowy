@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Layout 2: kalkulator raty</title>
+<meta name="claude:search" content="Projekt strony pośrednika kredytowego zbudowanej wokół kalkulatora raty. Suwaki zmieniają cenę, wkład i okres, a na różowym polu rośnie blok z dźwigiem i przewijają się cyfry raty. Drugi tryb porównuje ratę przed refinansowaniem i po nim. Kończy się formularzem konsultacji.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Text:wght@400;500;700&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}
+ul,ol{list-style:none}fieldset{border:0}legend{padding:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
+svg{display:block;max-width:100%}h1,h2,h3{text-wrap:balance}
+[hidden]{display:none!important}.nw{white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.fl label{display:block}.fl input:not([type=checkbox]){display:block;width:100%;min-height:54px;font-size:17px}
+.ck{display:grid;grid-template-columns:26px 1fr;gap:0 12px;align-items:start}.ck input{width:26px;height:26px;margin:0}.ck .er{grid-column:1/-1}
+.er:empty,.msg:empty{display:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{color-scheme:light;--p:#ff9dc4;--p2:#ffc9de;--k:#47061f;--t:#f0330c}
+body{background:#fff;color:var(--k);font:400 17px/1.6 "Red Hat Text",system-ui,sans-serif}
+h1,h2,h3,.num{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:900;letter-spacing:-.035em;line-height:1.02}
+:focus-visible{outline:4px solid var(--t);outline-offset:3px;border-radius:6px}
+.page{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}
+.show{position:sticky;top:0;height:100svh;min-height:600px;background:var(--p);overflow:hidden;display:flex;flex-direction:column;padding:26px clamp(22px,3.4vw,56px) 0}
+.brand{display:flex;justify-content:space-between;gap:16px;font-weight:700;line-height:1.3}.brand span{display:block;font-weight:500;font-size:15px}
+.brand a{text-underline-offset:4px;white-space:nowrap}
+.out{margin-top:clamp(22px,5vh,60px)}
+.out>p{font-weight:700;font-size:19px}
+.num{display:flex;align-items:flex-end;font-size:clamp(66px,9.2vw,148px);line-height:1;letter-spacing:-.05em}
+.num small{font-size:.32em;letter-spacing:-.02em;margin:0 0 .22em .25em}
+.dg{display:inline-block;height:1em;overflow:hidden}.dg span{display:block;transition:transform .7s cubic-bezier(.2,.9,.25,1)}.dg i{display:block;height:1em;font-style:normal;text-align:center}
+.gap{width:.18em}
+.sub{margin-top:10px;font-size:16px;font-weight:500;max-width:30em;min-height:3.2em}
+.scene{flex:1;min-height:0;width:calc(100% + 2*clamp(22px,3.4vw,56px));max-width:none;margin-inline:calc(-1*clamp(22px,3.4vw,56px))}
+.fl0{animation:drop .6s cubic-bezier(.3,1.5,.5,1) backwards}@keyframes drop{from{transform:translateY(-120px);opacity:0}}
+#hook,#load{transition:transform .7s cubic-bezier(.3,1.2,.5,1)}#sway{transform-origin:150px 46px;animation:sway 4s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+.cloud{animation:cl 26s linear infinite alternate}@keyframes cl{to{transform:translateX(90px)}}
+.side{padding:clamp(34px,5vw,84px) clamp(22px,5vw,92px) 0}
+h1{font-size:clamp(40px,4.6vw,72px)}.side>p.in{font-size:19px;margin-top:20px;max-width:31em}
+.mode{display:grid;grid-template-columns:repeat(3,1fr);margin-top:36px;border:3px solid var(--k);border-radius:18px;overflow:hidden}
+.mode button{min-height:60px;border:0;background:#fff;font-weight:700;line-height:1.2;padding:8px 10px;transition:background .2s,color .2s}.mode button+button{border-left:3px solid var(--k)}
+.mode button:hover{background:var(--p2)}.mode [aria-pressed=true]{background:var(--k)!important;color:#fff}
+.ctl{display:grid;gap:30px;margin-top:38px}
+.ctl label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:500}.ctl output{font:900 27px/1 "Red Hat Display",sans-serif;letter-spacing:-.02em;white-space:nowrap}
+input[type=range]{appearance:none;width:100%;height:44px;margin:4px 0 0;background:none;cursor:grab}
+input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:9px;background:linear-gradient(90deg,var(--t) var(--v,50%),var(--p2) var(--v,50%))}
+input[type=range]::-moz-range-track{height:14px;border-radius:9px;background:linear-gradient(90deg,var(--t) var(--v,50%),var(--p2) var(--v,50%))}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:34px;height:34px;margin-top:-10px;border-radius:50%;background:var(--k);border:6px solid #fff;box-shadow:0 0 0 3px var(--k);transition:transform .15s}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--k);border:6px solid #fff;box-shadow:0 0 0 3px var(--k)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2)}
+.note{font-size:15px;margin-top:22px}
+.ben{margin-top:8px;display:grid}.ben li{padding:18px 0;border-bottom:3px solid var(--p2);font-size:19px;font-weight:500}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:64px;padding:0 32px;margin-top:32px;border:0;border-radius:18px;background:var(--t);background:#d62a06;color:#fff;font-weight:700;font-size:19px;text-decoration:none;box-shadow:0 7px 0 #8c1a02;transition:transform .12s,box-shadow .12s}
+.go:hover{transform:translateY(2px);box-shadow:0 5px 0 #8c1a02}.go:active{transform:translateY(7px);box-shadow:none}
+.side section{padding-block:clamp(64px,8vw,120px) 0}h2{font-size:clamp(34px,3.5vw,54px)}
+.diff{display:grid;margin-top:34px}
+.diff li{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;padding:24px 0;border-top:3px solid var(--k)}.diff h3{font-size:24px;letter-spacing:-.02em;line-height:1.15}
+.form{background:var(--k);color:#fff;margin:clamp(64px,8vw,120px) calc(-1*clamp(22px,5vw,92px)) 0;padding:clamp(48px,6vw,92px) clamp(22px,5vw,92px)!important}
+.form>p{margin-top:16px;font-size:19px}form{display:grid;gap:22px;margin-top:34px}
+.sum{background:var(--p);color:var(--k);border-radius:18px;padding:20px 24px;font-weight:700;font-size:19px;line-height:1.4}
+.fl label{font-weight:500;margin-bottom:8px}.ck label{font-size:15px;line-height:1.45;margin:0}.fl input:not([type=checkbox]){border:0;border-radius:14px;padding:0 18px;background:#fff;color:var(--k)}.ck input{accent-color:var(--p)}
+.er{color:var(--p);font-weight:700;font-size:15px;margin-top:8px}.msg{font-weight:700;margin-top:8px}form .go{margin:8px 0 6px}
+footer{background:var(--k);color:var(--p2);margin-inline:calc(-1*clamp(22px,5vw,92px));padding:0 clamp(22px,5vw,92px) 48px;font-size:15px;display:grid;gap:12px}
+@media(max-width:860px){.page{grid-template-columns:minmax(0,1fr)}.show{height:auto;min-height:0;position:relative;padding-top:20px}.scene{flex:none;height:250px;margin-top:-14px}.out{margin-top:28px}.num{font-size:clamp(64px,20vw,120px)}.sub{min-height:4.8em}.diff li{grid-template-columns:1fr;gap:8px}.mode button{font-size:15px;padding:8px 4px}}
+</style>
+</head>
+<body>
+<div class="page">
+<aside class="show">
+  <div class="brand"><p>Tomasz Suski<span>Pośrednik kredytowy, Warszawa</span></p><a href="tel:+48531662974">531 662 974</a></div>
+  <div class="out"><p id="ol"></p><div class="num" id="num" aria-hidden="true"></div><p class="sr" id="say" aria-live="polite"></p><p class="sub" id="sub"></p></div>
+  <svg class="scene" viewBox="0 0 620 430" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g fill="#ffc9de"><path class="cloud" d="M40 150a26 26 0 0 1 48-14 34 34 0 0 1 60 10 22 22 0 0 1 4 43H48a20 20 0 0 1-8-39z"/><path class="cloud" style="animation-duration:38s" d="M470 96a22 22 0 0 1 42-10 28 28 0 0 1 50 10 18 18 0 0 1 2 36H476a18 18 0 0 1-6-36z"/></g>
+    <path fill="#f27fae" d="M0 430V318h62v-40h74v58h50v94zM620 430V286h-54v-46h-70v84h-60v106z"/>
+    <g id="crane" stroke="#47061f" fill="none" stroke-width="5"><path d="M452 412V22M476 412V22M452 22h24M452 60l24-38M452 98l24-38M452 136l24-38M452 174l24-38M452 212l24-38M452 250l24-38M452 288l24-38M452 326l24-38M452 364l24-38M452 402l24-38"/><path d="M180 40h390M180 40l20-14h290M220 26v14M260 26v14M300 26v14M340 26v14M380 26v14M420 26v14"/><path d="M464 0 320 26M464 0l100 40"/></g>
+    <rect x="530" y="40" width="42" height="34" fill="#47061f"/><rect x="478" y="44" width="34" height="38" rx="4" fill="#f0330c"/><rect x="486" y="51" width="18" height="16" fill="#ffc9de"/>
+    <g transform="translate(150 0)"><g id="sway"><rect x="149" y="40" width="3" id="rope" height="60" fill="#47061f"/><g id="hook"><path d="M110 22 150 0l40 22" stroke="#47061f" stroke-width="3" fill="none"/><rect x="92" y="22" width="116" height="22" fill="#f0330c"/><path fill="#ffc9de" d="M104 27h16v12h-16zM130 27h16v12h-16zM156 27h16v12h-16zM182 27h16v12h-16z"/></g></g></g>
+    <g id="floors"></g>
+    <path fill="#47061f" d="M0 410h620v20H0z"/><path fill="#47061f" d="M120 410a20 20 0 1 1 36 0zM84 410a24 24 0 0 1 44 0z"/>
+  </svg>
+</aside>
+<main class="side">
+  <h1>Sprawdź ratę, zanim zakochasz się w&nbsp;mieszkaniu</h1>
+  <p class="in">Przesuń suwaki i&nbsp;zobacz orientacyjną ratę kredytu. Potem policzymy ją dokładnie, na Twoich dochodach i&nbsp;warunkach banku.</p>
+  <div class="mode" role="group" aria-label="Czego potrzebujesz"><button type="button" data-m="k">Kupuję mieszkanie</button><button type="button" data-m="r">Mam już kredyt</button><button type="button" data-m="o">Zakładam konto</button></div>
+  <div class="ctl" id="ctl"></div>
+  <p class="note" id="note">Symulacja dla równych rat i&nbsp;stałego oprocentowania, bez prowizji i&nbsp;ubezpieczeń. Oprocentowanie ustawiasz samodzielnie. To nie jest oferta banku.</p>
+  <a class="go" href="#formularz" id="cta">Policz to ze mną dokładnie</a>
+  <section><h2>Czego nie pokaże Ci suwak</h2><ul class="diff">
+    <li><h3>Ile naprawdę możesz pożyczyć</h3><p>Bank patrzy na umowę o&nbsp;pracę, inne raty, limity na kartach i&nbsp;liczbę osób w&nbsp;domu. Sprawdzimy to przed złożeniem wniosku.</p></li>
+    <li><h3>Ile kosztuje wszystko poza ratą</h3><p>Prowizja, wycena, ubezpieczenia, wpis hipoteki. Dostaniesz pełną listę, żeby nic Cię nie zaskoczyło u&nbsp;notariusza.</p></li>
+    <li><h3>Czy umowa jest dla Ciebie dobra</h3><p>Czytamy ją razem przed podpisem. Współpracuję z&nbsp;jednym bankiem, Przykładowym Bankiem, i&nbsp;znam jego zapisy.</p></li></ul></section>
+  <section class="form" id="formularz"><h2>Policzymy to razem, bezpłatnie</h2><p>Zostaw numer, oddzwonię z&nbsp;konkretami.</p>
+    <form id="f" novalidate><p class="sum" id="sum"></p><div class="fl"><label for="imie">Imię</label><input id="imie" name="imie" autocomplete="given-name" maxlength="80" aria-describedby="e-imie"><p class="er" id="e-imie"></p></div>
+<div class="fl"><label for="telefon">Telefon</label><input id="telefon" name="telefon" type="tel" autocomplete="tel" maxlength="20" aria-describedby="e-telefon"><p class="er" id="e-telefon"></p></div>
+<div class="fl"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" maxlength="150" aria-describedby="e-email"><p class="er" id="e-email"></p></div>
+<div class="fl ck"><input id="zgoda" name="zgoda" type="checkbox" aria-describedby="e-zgoda"><label for="zgoda">Zgadzam się na przetwarzanie moich danych w&nbsp;celu kontaktu i&nbsp;umówienia konsultacji.</label><p class="er" id="e-zgoda"></p></div><button class="go">Proszę o&nbsp;telefon</button><p class="msg" role="status"></p></form></section>
+  <footer><p>Tomasz Suski, pośrednik kredytowy, Warszawa. Wpis do rejestru KNF: numer do uzupełnienia. Działa jako powiązany pośrednik kredytowy na rzecz: Przykładowy Bank.</p>
+<p>Treści na stronie mają charakter informacyjny i&nbsp;nie są ofertą w&nbsp;rozumieniu Kodeksu cywilnego. Decyzję o&nbsp;udzieleniu kredytu podejmuje bank.</p></footer>
+</main>
+</div>
+<script>
+{
+const F=document.getElementById('f'),E=F.elements,DEMO='To podgląd projektu, więc zgłoszenie nie zostało wysłane. Zadzwoń: 531 662 974.';
+const T={imie:()=>E.imie.value.trim().length>1?'':'Wpisz swoje imię.',
+telefon:()=>/^(?:\+48|0048|48)?[1-9]\d{8}$/.test(E.telefon.value.replace(/[\s().-]/g,''))?'':'Podaj 9 cyfr, np. 600 100 200.',
+email:()=>/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(E.email.value.trim())?'':'Sprawdź adres, np. anna@poczta.pl.',
+zgoda:()=>E.zgoda.checked?'':'Zaznacz zgodę, żeby wysłać zgłoszenie.'};
+const chk=n=>{const m=T[n]();document.getElementById('e-'+n).textContent=m;E[n].setAttribute('aria-invalid',String(!!m));return !m};
+F.addEventListener('focusout',e=>{if(T[e.target.name]&&e.target.type!=='checkbox'&&e.target.value)chk(e.target.name)});
+F.addEventListener('input',e=>{if(e.target.getAttribute('aria-invalid')==='true')chk(e.target.name)});
+F.addEventListener('submit',e=>{e.preventDefault();const bad=Object.keys(T).filter(n=>!chk(n));if(bad.length){E[bad[0]].focus();return}
+F.querySelector('.msg').textContent=DEMO;F.dispatchEvent(new Event('wyslane'))});
+const CALM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=i=>document.getElementById(i),zl=n=>Math.round(n).toLocaleString('pl-PL').replace(/\s/g,' ');
+const fmt=n=>{const s=String(Math.round(n));return s.replace(/\B(?=(\d{3})+$)/g,' ')};
+const V={cena:650000,wklad:20,lata:25,proc:7,dlug:400000,lat2:22,teraz:8.2,nowe:6.8};
+const C={k:[['cena','Cena mieszkania',300000,1500000,10000,v=>fmt(v)+' zł'],['wklad','Wkład własny',10,60,1,v=>v+'% ('+fmt(V.cena*v/100)+' zł)'],['lata','Okres spłaty',10,35,1,v=>v+' lat'],['proc','Oprocentowanie',4,10,.1,v=>v.toFixed(1).replace('.',',')+'%']],
+r:[['dlug','Zostało do spłaty',100000,1200000,10000,v=>fmt(v)+' zł'],['lat2','Na ile lat',5,30,1,v=>v+' lat'],['teraz','Oprocentowanie teraz',4,12,.1,v=>v.toFixed(1).replace('.',',')+'%'],['nowe','Oprocentowanie po zmianie',4,12,.1,v=>v.toFixed(1).replace('.',',')+'%']],o:[]};
+const yr=v=>v%10>1&&v%10<5&&(v<10||v>20)?v+' lata':v+' lat';C.k[2][5]=C.r[1][5]=yr;
+const rata=(k,l,p)=>{const r=p/1200,n=l*12;return k*r/(1-(1+r)**-n)};
+let mode='k',shown=-1,digits='';
+function number(v,unit){
+  const s=fmt(v),el=$('num');
+  if(s.length!==digits.length||el.dataset.u!==unit){el.dataset.u=unit;el.innerHTML=[...s].map(c=>/\d/.test(c)?`<span class="dg"><span>${[0,1,2,3,4,5,6,7,8,9].map(i=>`<i>${i}</i>`).join('')}</span></span>`:'<span class="gap"></span>').join('')+`<small>${unit}</small>`;el.offsetWidth}
+  digits=s;const ds=[...s].filter(c=>/\d/.test(c));el.querySelectorAll('.dg>span').forEach((d,i)=>d.style.transform=`translateY(-${ds[i]}em)`);
+}
+function build(n){
+  const g=$('floors'),H=22,base=410;
+  if(shown<0)g.innerHTML='';
+  while(g.children.length>n)g.lastChild.remove();
+  while(g.children.length<n){const i=g.children.length,y=base-H*(i+1),e=document.createElementNS('http://www.w3.org/2000/svg','g');e.setAttribute('class','fl0');if(shown<0)e.style.animationDelay=i*70+'ms';
+    const lit=j=>(i*7+j*5)%4===0?'#ffe27a':'#ffc9de';
+    e.innerHTML=`<rect x="206" y="${y}" width="188" height="${H+1}" fill="${i?'#f0330c':'#47061f'}"/><rect x="366" y="${y}" width="28" height="${H+1}" fill="#b92104"/>`+(i?[0,1,2,3,4].map(j=>`<rect x="${218+j*29}" y="${y+5}" width="17" height="13" fill="${lit(j)}"/>`).join('')+`<path d="M206 ${y+H}h188" stroke="#b92104" stroke-width="2"/>`:`<rect x="282" y="${y+4}" width="26" height="18" fill="#ffe27a"/>`);g.append(e)}
+  shown=n;const top=base-H*n-78;$('hook').style.transform=`translateY(${Math.max(46,top)}px)`;$('rope').setAttribute('height',Math.max(8,top-40));
+}
+function calc(){
+  document.querySelectorAll('#ctl input').forEach(i=>{const c=C[mode].find(c=>c[0]===i.id);$('o-'+i.id).textContent=c[5](V[i.id]);i.style.setProperty('--v',(V[i.id]-c[2])/(c[3]-c[2])*100+'%')});
+  if(mode==='k'){const k=V.cena*(1-V.wklad/100),r=rata(k,V.lata,V.proc);$('ol').textContent='Twoja rata to około';number(r,'zł/mies.');$('sub').textContent=`Kredyt ${fmt(k)} zł na ${yr(V.lata)}. Wkład własny ${fmt(V.cena*V.wklad/100)} zł.`+(V.wklad<20?' Przy wkładzie poniżej 20% bank może wymagać dodatkowego zabezpieczenia.':'');build(Math.round(3+(V.cena-300000)/1200000*9));$('sum').textContent=`Mieszkanie za ${fmt(V.cena)} zł, kredyt ${fmt(k)} zł, rata około ${fmt(r)} zł`}
+  if(mode==='r'){const a=rata(V.dlug,V.lat2,V.teraz),b=rata(V.dlug,V.lat2,V.nowe),d=a-b;$('ol').textContent=d>=0?'Co miesiąc mniej o około':'Co miesiąc więcej o około';number(Math.abs(d),'zł');$('sub').textContent=`Rata teraz ${fmt(a)} zł, po zmianie ${fmt(b)} zł. `+(d>0?'Od tego trzeba odjąć koszt przeniesienia, policzymy go razem.':'Przy tych liczbach przeniesienie się nie opłaca.');build(Math.round(3+(V.dlug-100000)/1100000*9));$('sum').textContent=`Refinansowanie ${fmt(V.dlug)} zł, rata teraz ${fmt(a)} zł`}
+  if(mode==='o'){$('ol').textContent='Konsultacja w sprawie konta kosztuje';number(0,'zł');$('sub').textContent='Powiem, kiedy rachunek jest darmowy, a kiedy bank pobiera opłaty.';build(3);$('sum').textContent='Konto osobiste i rachunek oszczędnościowy'}
+  clearTimeout(calc.t);calc.t=setTimeout(()=>{$('say').textContent=$('ol').textContent+' '+digits+' '+$('num').dataset.u},500);
+}
+function pick(m){mode=m;document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+  $('ctl').innerHTML=m==='o'?'<ul class="ben"><li>Konto osobiste do wypłaty, płatności i spłaty rat</li><li>Rachunek oszczędnościowy na wkład własny albo poduszkę</li><li>Pomoc przy wniosku i przenoszeniu stałych płatności</li></ul>':C[m].map(c=>`<div><label for="${c[0]}">${c[1]}<output id="o-${c[0]}" for="${c[0]}"></output></label><input type="range" id="${c[0]}" min="${c[2]}" max="${c[3]}" step="${c[4]}" value="${V[c[0]]}"></div>`).join('');
+  $('note').hidden=m==='o';$('cta').textContent={k:'Policz to ze mną dokładnie',r:'Sprawdź, czy to się opłaca',o:'Porozmawiajmy o koncie'}[m];calc()}
+$('ctl').addEventListener('input',e=>{V[e.target.id]=+e.target.value;calc()});
+document.querySelector('.mode').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)pick(b.dataset.m)});
+pick('k');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Layout 6: mocny zielony</title>
+<meta name="claude:search" content="Projekt strony pośrednika kredytowego w mocnym, firmowym stylu: wąskie wersaliki, ciemny ekran startowy, przewijany pasek usług, karty z ikonami, karuzela etapów i formularz. Czerń, biel i zieleń.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@500&family=Onest:wght@400;500;600;700&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}
+ul,ol{list-style:none}fieldset{border:0}legend{padding:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
+svg{display:block;max-width:100%}h1,h2,h3{text-wrap:balance}
+[hidden]{display:none!important}.nw{white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.fl label{display:block}.fl input:not([type=checkbox]){display:block;width:100%;min-height:54px;font-size:17px}
+.ck{display:grid;grid-template-columns:26px 1fr;gap:0 12px;align-items:start}.ck input{width:26px;height:26px;margin:0}.ck .er{grid-column:1/-1}
+.er:empty,.msg:empty{display:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{color-scheme:light;--k:#0c0f0d;--g:#0a8040;--gl:#25d171;--mi:#eef2ef;--mu:#56605a;--ln:#dfe6e1}
+body{background:#fff;color:var(--k);font:400 17px/1.65 Onest,"Segoe UI",system-ui,sans-serif}
+.w{width:min(1160px,100% - 40px);margin-inline:auto}
+h1,h2,h3,.an{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;line-height:1.14;letter-spacing:.005em}
+h2{font-size:clamp(36px,4.4vw,60px)}.kic{color:var(--g);font-weight:600;font-size:15px;margin-bottom:12px}.dark .kic{color:var(--gl)}
+:focus-visible{outline:3px solid var(--gl);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:54px;padding:8px 30px;border:0;border-radius:99px;background:var(--g);color:#fff;font-weight:600;line-height:1.25;text-decoration:none;transition:background .2s,transform .2s}
+.btn svg{flex:none;transition:transform .25s}.btn:hover{background:#0b9549}.btn:hover svg{transform:translateX(6px)}.btn:active{transform:scale(.97)}
+/* nagłówek */
+header{position:fixed;inset:0 0 auto;z-index:9;color:#fff;transition:background .3s,color .3s,box-shadow .3s}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:88px;transition:min-height .3s}
+header.on{background:#fff;color:var(--k);box-shadow:0 2px 24px rgb(0 0 0/.12)}header.on .w{min-height:72px}
+.logo{display:flex;align-items:center;gap:14px;text-decoration:none}.logo .an{font-size:29px;line-height:1.1;padding-bottom:5px;border-bottom:5px solid var(--g);white-space:nowrap}.logo small{font:500 12px/1.45 "IBM Plex Mono",monospace;border-left:1px solid currentColor;padding-left:14px}
+nav{display:flex;gap:30px}nav a{font-weight:500;text-decoration:none;padding:9px 0;background:linear-gradient(var(--g),var(--g)) 0 100%/0 3px no-repeat;transition:background-size .3s}nav a:hover,nav a.now{background-size:100% 3px}
+.ph{display:flex;align-items:center;gap:12px;border:1px solid rgb(128 140 133/.55);border-radius:99px;padding:5px 20px 5px 5px;text-decoration:none;font-weight:600;line-height:1.2;white-space:nowrap}.ph i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--g);color:#fff;animation:ring 2.6s infinite}.ph small{display:block;font-weight:400;font-size:13px}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgb(37 209 113/.6)}60%,100%{box-shadow:0 0 0 14px rgb(37 209 113/0)}}
+.bur{display:none;width:46px;height:46px;border:1px solid currentColor;border-radius:12px;background:none;place-items:center}.bur i{display:block;width:20px;height:2px;background:currentColor;margin:4px auto;transition:transform .2s}.bur[aria-expanded=true] i:nth-child(1){transform:translateY(6px) rotate(45deg)}.bur[aria-expanded=true] i:nth-child(2){opacity:0}.bur[aria-expanded=true] i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+#pr{position:fixed;right:0;top:0;width:5px;height:100%;background:var(--g);transform-origin:0 0;transform:scaleY(0);z-index:10}
+/* start */
+.dark{background:var(--k);color:#fff}
+.hero{position:relative;min-height:min(900px,100svh);display:flex;align-items:center;text-align:center;overflow:hidden;padding:120px 0 60px}
+.hero>svg{position:absolute;inset:-4% 0 0;width:100%;height:108%;max-width:none;animation:zo 16s ease-out both}@keyframes zo{from{transform:scale(1.1)}}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,rgb(12 15 13/.86),rgb(12 15 13/.5) 62%,rgb(12 15 13/.8))}
+.hero .w{position:relative;z-index:1}
+h1{font-size:clamp(46px,8.4vw,118px);line-height:1.1}h1 span{display:block;overflow:hidden;padding-top:.2em;margin-top:-.2em}h1 b{display:block;font-weight:400;animation:up .8s cubic-bezier(.2,.9,.2,1) both}h1 span+span b{color:var(--gl);animation-delay:.14s}@keyframes up{from{transform:translateY(105%)}}
+.hero p.l{font-size:clamp(17px,1.5vw,20px);max-width:36em;margin:22px auto 32px}
+.zero{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:56px;font:500 14px/1.3 "IBM Plex Mono",monospace}.zero .an{font-size:40px;white-space:nowrap}.zero::before,.zero::after{content:"";width:110px;height:1px;background:rgb(255 255 255/.45)}
+.mq{background:var(--g);color:#fff;overflow:hidden;padding:14px 0}.mq div{display:flex;width:max-content;animation:mq 36s linear infinite}.mq:hover div{animation-play-state:paused}.mq span{font:400 19px/1.4 Anton,sans-serif;text-transform:uppercase;padding-inline:26px;white-space:nowrap;position:relative}.mq span::after{content:"";position:absolute;right:-4px;top:10px;width:8px;height:8px;border-radius:50%;background:#fff}@keyframes mq{to{transform:translateX(-50%)}}
+/* sekcje */
+.sec{padding-block:clamp(72px,8.5vw,124px)}.mist{background:var(--mi)}.hd{text-align:center;max-width:720px;margin:0 auto clamp(36px,4vw,56px)}.hd p:last-child{color:var(--mu);margin-top:14px}.dark .hd p:last-child{color:#b5c0b9}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.cards a{display:flex;flex-direction:column;background:#fff;border:1px solid var(--ln);border-radius:20px;padding:32px 30px 26px;text-decoration:none;min-height:310px;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s}
+.cards a::after{content:"";position:absolute;inset:auto 0 0;height:5px;background:var(--g);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s}
+.cards a:hover{transform:translateY(-8px);box-shadow:0 22px 44px rgb(12 40 24/.14)}.cards a:hover::after{transform:none}
+.cards svg.ic{width:52px;height:52px;fill:none;stroke:var(--k);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}.ic .c{stroke:var(--g)}.ic path,.ic circle,.ic rect{stroke-dasharray:140}.cards a:hover .ic :is(path,circle,rect){animation:dr 1s ease-out}@keyframes dr{from{stroke-dashoffset:140}}
+.cards h3{font-size:27px;margin:20px 0 10px}.cards p{color:var(--mu);font-size:16px}.cards .ar{margin:auto 0 0 auto;padding-top:14px;color:var(--g);transition:transform .25s}.cards a:hover .ar{transform:translateX(6px)}
+.ab{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr);gap:clamp(40px,6vw,84px);align-items:center}
+.pic{position:relative;margin-bottom:26px}.pic>svg{width:100%;border-radius:20px}.bad{position:absolute;left:-18px;bottom:-26px;background:var(--k);color:#fff;border-radius:16px;border-top:4px solid var(--g);padding:15px 24px;display:flex;align-items:center;gap:16px}.bad .an{font-size:46px;line-height:1.1;white-space:nowrap}.bad small{font:500 13px/1.45 "IBM Plex Mono",monospace}
+.ab .x{margin-top:20px;color:var(--mu)}.ab ul{margin-top:24px;display:grid;gap:14px}.ab li{position:relative;padding-left:36px}.ab li svg{position:absolute;left:0;top:4px}
+/* karuzela */
+.st{position:relative;background:radial-gradient(circle at 18% 0,#0c4a2a,transparent 46%) var(--k)}
+.car{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}.car li{flex:0 0 calc((100% - 40px)/3);scroll-snap-align:start;background:#fff;color:var(--k);border-radius:20px;padding:30px 28px;min-height:280px;display:flex;flex-direction:column}
+.car .an{font-size:54px;color:var(--g);line-height:1.1}.car h3{font-size:25px;margin:10px 0}.car p{color:var(--mu);font-size:16px}
+.ctl{display:flex;justify-content:center;gap:12px;margin-top:32px}.ctl button{width:54px;height:54px;border-radius:50%;border:1px solid #6d7a72;background:none;color:#fff;display:grid;place-items:center;transition:background .2s,color .2s}.ctl button:hover:enabled{background:#fff;color:var(--k)}.ctl button:disabled{opacity:.35;cursor:default}
+.five{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--ln)}.five li{padding:34px 14px;text-align:center;transition:background .3s,color .3s}.five li+li{border-left:1px solid var(--ln)}.five b{display:block;font:400 26px/1.2 Anton,sans-serif;text-transform:uppercase;color:#5d6861;transition:color .3s}.five span{font:500 13px/1.5 "IBM Plex Mono",monospace;display:block;margin-top:8px}.five li:hover{background:var(--g);color:#fff}.five li:hover b{color:#fff}
+/* kontakt */
+.ko{background:radial-gradient(circle at 88% 20%,#0c4a2a,transparent 48%) var(--k);overflow:hidden}.ko .w{display:grid;grid-template-columns:1fr minmax(0,530px);gap:clamp(40px,6vw,90px);align-items:center}
+.ko .x{color:#b5c0b9;margin-top:16px;max-width:27em}.pl{margin-top:30px;display:grid;gap:10px}.pl>*{display:flex;align-items:center;gap:18px;border:1px solid #2e3832;background:#161b18;border-radius:14px;padding:16px 22px;text-decoration:none;transition:border-color .2s}.pl a:hover{border-color:var(--gl)}.pl i{width:11px;height:11px;border-radius:50%;background:var(--gl);flex:none;animation:ring 2.4s infinite}.pl li:nth-child(2) i{animation-delay:.6s}.pl b{display:block;font:400 25px/1.2 Anton,sans-serif;text-transform:uppercase}.pl small{font:500 13px/1.4 "IBM Plex Mono",monospace;color:#b5c0b9}
+form{background:#fff;color:var(--k);border-radius:22px;padding:clamp(22px,3vw,40px);display:grid;gap:18px}form h3{font-size:30px}
+.who{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.who legend{font-weight:600;margin-bottom:8px}.who label{position:relative;cursor:pointer}.who input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.who span{display:grid;place-items:center;text-align:center;min-height:54px;border:2px solid var(--ln);border-radius:12px;font-weight:600;font-size:16px;line-height:1.2;padding:5px;transition:.2s}.who input:checked+span{background:var(--g);border-color:var(--g);color:#fff}.who input:focus-visible+span{outline:3px solid var(--k);outline-offset:2px}
+.fl label{font-weight:600;margin-bottom:6px}.ck label{font-weight:400;font-size:15px;line-height:1.45;margin:0}.fl input:not([type=checkbox]){border:2px solid #89958d;border-radius:12px;padding:0 16px;background:#fff}.fl input:focus{border-color:var(--g)}.ck input{accent-color:var(--g)}.er{color:#b3261e;font-weight:600;font-size:15px;margin-top:5px}.msg{font-weight:600}
+footer{background:#060807;color:#b5c0b9;font-size:15px;padding-block:46px}footer .w{display:grid;grid-template-columns:auto 1fr 1fr;gap:22px 60px}footer .an{color:#fff;font-size:27px;border-bottom:5px solid var(--g);align-self:start;padding-bottom:4px}
+@media(max-width:900px){.logo small,.ph span{display:none}.ph{padding:0;border:0;margin-left:auto}header .w{gap:12px;min-height:74px}.logo .an{font-size:25px}.bur{display:block}
+nav{display:none;position:absolute;inset:100% 0 auto;background:#fff;color:var(--k);padding:10px 20px 20px;flex-direction:column;gap:0;box-shadow:0 20px 30px rgb(0 0 0/.2)}nav.open{display:flex}nav a{padding:14px 0;border-bottom:1px solid var(--ln)}
+.cards,.ab,.ko .w,footer .w{grid-template-columns:minmax(0,1fr)}footer .an{justify-self:start}.cards a{min-height:250px}.bad{left:12px}.car li{flex-basis:84%}.five{grid-template-columns:1fr 1fr}.five li{border:0!important;box-shadow:0 0 0 .5px var(--ln);padding:24px 10px}.five li:last-child{grid-column:1/-1}.zero{gap:12px;font-size:13px}.zero::before,.zero::after{width:22px}}
+</style>
+</head>
+<body>
+<div id="pr" aria-hidden="true"></div>
+<header id="hd"><div class="w"><a class="logo" href="#start"><span class="an">Tomasz Suski</span><small>kredyty<br>konta</small></a>
+<nav id="nav" aria-label="Główna nawigacja"><a href="#start">Start</a><a href="#oferta">Oferta</a><a href="#o-mnie">O&nbsp;mnie</a><a href="#kontakt">Kontakt</a></nav>
+<a class="ph" href="tel:+48531662974" aria-label="Zadzwoń: 531 662 974"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3h4l2 5-2.500 1.500a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></i><span><small>Zadzwoń</small>531 662 974</span></a>
+<button class="bur" id="bur" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button></div></header>
+<main>
+<section class="hero dark" id="start"><svg id="city" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <div class="w"><h1><span><b>Kredyt, który</b></span><span><b>rozumiesz</b></span></h1><p class="l">Kredyt hipoteczny na mieszkanie, refinansowanie i&nbsp;konta bankowe. Prowadzę Cię od pierwszej rozmowy do podpisania umowy, w&nbsp;Warszawie i&nbsp;okolicach.</p>
+  <a class="btn" href="#oferta">Zobacz ofertę<svg width="20" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M0 7h18M12 1l6 6-6 6"/></svg></a>
+  <p class="zero"><span>konsultacja za</span><span class="an">0 zł</span><span>bez zobowiązań</span></p></div></section>
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+<section class="sec mist" id="oferta"><div class="w"><div class="hd"><p class="kic">Oferta</p><h2>W&nbsp;czym mogę pomóc</h2><p>Od sprawdzenia zdolności po konto do spłaty rat. Wybierz temat, a&nbsp;formularz ustawi się sam.</p></div><div class="cards" id="cards"></div></div></section>
+<section class="sec" id="o-mnie"><div class="w ab"><figure class="pic"><svg viewBox="0 0 560 590" role="img" aria-label="Miejsce na zdjęcie Tomasza Suskiego"><rect width="560" height="590" fill="#d4ddd7"/><path fill="#c3cfc7" d="M0 0h190v590H0zM380 0h180v590H380z"/><path fill="#e6ece8" d="M30 40h130v180H30zM410 40h120v180H410z"/><path fill="#0c0f0d" d="M70 590c6-150 84-200 210-200s204 50 210 200z"/><path fill="#fff" d="M222 398l58 92 58-92z"/><path fill="#0a8040" d="M268 430h24l10 112-22 24-22-24z"/><path fill="#a8b5ad" d="M240 320h80v76a40 40 0 0 1-80 0z"/><ellipse cx="280" cy="250" rx="82" ry="98" fill="#b9c5bd"/><text x="280" y="256" text-anchor="middle" font-family="Onest,sans-serif" font-size="20" font-weight="600" fill="#0c0f0d">Zdjęcie</text></svg><div class="bad"><span class="an" id="one">1</span><small>bank, którego<br>zasady znam</small></div></figure>
+  <div><p class="kic">O&nbsp;mnie</p><h2>Jedna osoba od początku do końca</h2><p class="x"><b>Tomasz Suski</b>, pośrednik kredytowy z&nbsp;Warszawy. Współpracuję z&nbsp;jednym bankiem, to Przykładowy Bank. Nie porównuję całego rynku, za to dokładnie tłumaczę warunki, które dostajesz.</p><ul id="ul"></ul></div></div></section>
+<section class="sec dark st"><div class="w"><div class="hd"><p class="kic">Przebieg</p><h2>Jak dojdziemy do umowy</h2><p>Na każdym etapie wiesz, co robisz Ty, a&nbsp;co biorę na siebie.</p></div><ol class="car" id="car" tabindex="0" aria-label="Etapy współpracy"></ol><div class="ctl"><button type="button" id="pv" aria-label="Poprzednie etapy"><svg width="20" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7H2M8 1 2 7l6 6"/></svg></button><button type="button" id="nx" aria-label="Następne etapy"><svg width="20" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M0 7h18M12 1l6 6-6 6"/></svg></button></div></div></section>
+<section class="sec"><div class="w"><div class="hd"><p class="kic">Przygotowanie</p><h2>Co mieć pod ręką</h2><p>Na pierwszą rozmowę wystarczą przybliżone liczby.</p></div><ul class="five"><li><b>Dochód</b><span>kwota i&nbsp;rodzaj umowy</span></li><li><b>Wkład</b><span>ile masz odłożone</span></li><li><b>Raty</b><span>kredyty i&nbsp;limity kart</span></li><li><b>Cena</b><span>budżet na mieszkanie</span></li><li><b>Termin</b><span>kiedy chcesz kupić</span></li></ul></div></section>
+<section class="sec dark ko" id="kontakt"><div class="w"><div><p class="kic">Kontakt</p><h2>Porozmawiajmy o&nbsp;Twoim kredycie</h2><p class="x">Zostaw numer albo zadzwoń od razu. Powiem, jaki jest pierwszy krok w&nbsp;Twojej sytuacji.</p><ul class="pl" style="display:grid"><li><i></i><a href="tel:+48531662974" style="text-decoration:none"><b>531 662 974</b><small>telefon</small></a></li><li><i></i><span><b>Warszawa</b><small>i&nbsp;okolice</small></span></li></ul></div>
+  <form id="f" novalidate><h3>Bezpłatna konsultacja</h3><fieldset class="who"><legend>Temat</legend><label><input type="radio" name="oferta" id="o1" checked><span>Mieszkanie</span></label><label><input type="radio" name="oferta" id="o2"><span>Niższa rata</span></label><label><input type="radio" name="oferta" id="o3"><span>Konto</span></label></fieldset><div class="fl"><label for="imie">Imię</label><input id="imie" name="imie" autocomplete="given-name" maxlength="80" aria-describedby="e-imie"><p class="er" id="e-imie"></p></div>
+<div class="fl"><label for="telefon">Telefon</label><input id="telefon" name="telefon" type="tel" autocomplete="tel" maxlength="20" aria-describedby="e-telefon"><p class="er" id="e-telefon"></p></div>
+<div class="fl"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" maxlength="150" aria-describedby="e-email"><p class="er" id="e-email"></p></div>
+<div class="fl ck"><input id="zgoda" name="zgoda" type="checkbox" aria-describedby="e-zgoda"><label for="zgoda">Zgadzam się na przetwarzanie moich danych w&nbsp;celu kontaktu i&nbsp;umówienia konsultacji.</label><p class="er" id="e-zgoda"></p></div><button class="btn">Wyślij zgłoszenie</button><p class="msg" role="status"></p></form></div></section>
+</main>
+<footer><div class="w"><span class="an">Tomasz Suski</span><p>Tomasz Suski, pośrednik kredytowy, Warszawa. Wpis do rejestru KNF: numer do uzupełnienia. Działa jako powiązany pośrednik kredytowy na rzecz: Przykładowy Bank.</p>
+<p>Treści na stronie mają charakter informacyjny i&nbsp;nie są ofertą w&nbsp;rozumieniu Kodeksu cywilnego. Decyzję o&nbsp;udzieleniu kredytu podejmuje bank.</p></div></footer>
+<script>
+{
+const F=document.getElementById('f'),E=F.elements,DEMO='To podgląd projektu, więc zgłoszenie nie zostało wysłane. Zadzwoń: 531 662 974.';
+const T={imie:()=>E.imie.value.trim().length>1?'':'Wpisz swoje imię.',
+telefon:()=>/^(?:\+48|0048|48)?[1-9]\d{8}$/.test(E.telefon.value.replace(/[\s().-]/g,''))?'':'Podaj 9 cyfr, np. 600 100 200.',
+email:()=>/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(E.email.value.trim())?'':'Sprawdź adres, np. anna@poczta.pl.',
+zgoda:()=>E.zgoda.checked?'':'Zaznacz zgodę, żeby wysłać zgłoszenie.'};
+const chk=n=>{const m=T[n]();document.getElementById('e-'+n).textContent=m;E[n].setAttribute('aria-invalid',String(!!m));return !m};
+F.addEventListener('focusout',e=>{if(T[e.target.name]&&e.target.type!=='checkbox'&&e.target.value)chk(e.target.name)});
+F.addEventListener('input',e=>{if(e.target.getAttribute('aria-invalid')==='true')chk(e.target.name)});
+F.addEventListener('submit',e=>{e.preventDefault();const bad=Object.keys(T).filter(n=>!chk(n));if(bad.length){E[bad[0]].focus();return}
+F.querySelector('.msg').textContent=DEMO;F.dispatchEvent(new Event('wyslane'))});
+const CALM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=i=>document.getElementById(i),nb=s=>s.replace(/ ([wzioau]) /gi,' $1 ');
+$('mq').innerHTML=['Kredyt hipoteczny','Rynek pierwotny','Rynek wtórny','Zdolność kredytowa','Wkład własny','Refinansowanie','Konto osobiste','Rachunek oszczędnościowy'].map(t=>`<span>${t}</span>`).join('').repeat(4);
+const I={dom:'<path d="M6 24 26 7l20 17M11 20v25h30V20"/><path class="c" d="M21 45V31h10v14"/>',pro:'<path d="M8 6v40h38"/><path class="c" d="M14 38 24 27l8 6 13-17M36 16h9v9"/>',rat:'<circle cx="26" cy="26" r="20"/><path class="c" d="M26 13v26M18 31l8 8 8-8"/>',dok:'<path d="M12 5h19l10 10v32H12zM31 5v10h10"/><path class="c" d="M19 28l5 5 10-11"/>',kar:'<rect x="5" y="11" width="42" height="30" rx="5"/><path class="c" d="M5 20h42M12 32h12"/>',osz:'<path d="M9 24h34v22H9zM5 15h42v9H5z"/><path class="c" d="M26 15v31M26 15c-10 0-12-10-5-10 5 0 5 10 5 10s0-10 5-10c7 0 5 10-5 10z"/>'};
+$('cards').innerHTML=[['dom',1,'Kredyt na mieszkanie','Rynek pierwotny i wtórny. Wniosek, terminy i kontakt z bankiem po mojej stronie.'],['pro',1,'Zdolność kredytowa','Sprawdzimy, na jaki kredyt Cię stać, zanim wpłacisz zadatek.'],['dok',1,'Wkład i dokumenty','Omówimy wkład własny. Dostaniesz jedną listę papierów, a ja sprawdzę komplet.'],['rat',2,'Refinansowanie kredytu','Policzymy, czy przeniesienie kredytu obniży ratę i ile będzie kosztować.'],['kar',3,'Konto osobiste','Do codziennych płatności i spłaty rat. Opłaty poznasz przed otwarciem.'],['osz',3,'Rachunek oszczędnościowy','Na wkład własny albo poduszkę finansową. Pomogę przejść przez wniosek.']].map(c=>`<a href="#kontakt" data-o="${c[1]}"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true">${I[c[0]]}</svg><h3>${nb(c[2])}</h3><p>${nb(c[3])}</p><span class="ar"><svg width="22" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6"/></svg></span></a>`).join('');
+$('ul').innerHTML=['<b>Bezpłatna konsultacja</b>, po której znasz następny krok.','<b>Jeden numer telefonu</b> na całą drogę, bez infolinii.','<b>Umowa przeczytana razem</b>, zanim ją podpiszesz.','<b>Szczera odpowiedź</b>, także gdy na kredyt jest za wcześnie.'].map(t=>`<li><svg width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#0c0f0d"/><path d="M6.500 11.500l3 3 6-7" stroke="#25d171" stroke-width="2.200" fill="none"/></svg>${nb(t)}</li>`).join('');
+$('car').innerHTML=[['Rozmowa','Opowiadasz o planach i budżecie. Odpowiadam na pytania i mówię, co realne.'],['Zdolność','Liczymy dochody, raty i limity. Wiesz, jakich mieszkań szukać.'],['Dobór kredytu','Kwota, okres, oprocentowanie i koszty. Omawiamy każdy wariant.'],['Dokumenty','Zbierasz papiery z listy, ja sprawdzam je przed złożeniem.'],['Decyzja','Pilnuję wniosku i odpowiadam na pytania analityka.'],['Umowa','Czytamy ją razem. Podpisujesz, gdy wszystko jest jasne.']].map((s,i)=>`<li><span class="an">${i+1}</span><h3>${nb(s[0])}</h3><p>${nb(s[1])}</p></li>`).join('');
+// nocne osiedle w tle ekranu startowego
+let seed=11,h='<rect width="1440" height="900" fill="#39423c"/><path fill="#59645d" d="M0 0h1440v330H0z"/>';const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+for(const[y,c,w,s]of[[250,'#424c46',150,0],[340,'#2a322d',210,-70],[470,'#171c19',300,-40]])for(let x=s;x<1440;x+=w+16){const t=y+rnd()*130;h+=`<path fill="${c}" d="M${x} ${t}h${w}V900H${x}z"/><path fill="#000" opacity=".25" d="M${x+w*.8} ${t}h${w*.2}V900h-${w*.2}z"/>`;const g=w/6;for(let a=x+g*.5;a<x+w*.72;a+=g)for(let b=t+24;b<900;b+=g*1.05){const r=rnd();h+=`<rect x="${a.toFixed()}" y="${b.toFixed()}" width="${(g*.6).toFixed()}" height="${(g*.6).toFixed()}" fill="${r>.95?'#25d171':r>.74?'#dfe8e2':'#0c0f0d'}" opacity="${r>.74?.85:.4}"/>`}}
+$('city').innerHTML=h;
+document.querySelectorAll('[data-o]').forEach(a=>a.addEventListener('click',()=>{$('o'+a.dataset.o).checked=true}));
+const car=$('car'),step=d=>car.scrollBy({left:d*(car.firstElementChild.offsetWidth+20),behavior:CALM?'auto':'smooth'}),ends=()=>{$('pv').disabled=car.scrollLeft<8;$('nx').disabled=car.scrollLeft>car.scrollWidth-car.clientWidth-8};
+$('pv').onclick=()=>step(-1);$('nx').onclick=()=>step(1);car.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}});car.addEventListener('scroll',ends,{passive:true});
+const nav=$('nav'),bur=$('bur'),menu=v=>{nav.classList.toggle('open',v);bur.setAttribute('aria-expanded',v);roll()};
+const marks=[...nav.children].map(a=>[a,$(a.hash.slice(1))]);
+function roll(){const d=document.documentElement;$('hd').classList.toggle('on',scrollY>40||nav.classList.contains('open'));$('pr').style.transform=`scaleY(${scrollY/Math.max(1,d.scrollHeight-innerHeight)})`;let n=marks[0][0];for(const[a,s]of marks)if(s.getBoundingClientRect().top<innerHeight*.4)n=a;marks.forEach(([a])=>a.classList.toggle('now',a===n))}
+bur.onclick=()=>menu(!nav.classList.contains('open'));nav.onclick=e=>{if(e.target.closest('a'))menu(false)};addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){menu(false);bur.focus()}});
+addEventListener('scroll',roll,{passive:true});addEventListener('resize',()=>{roll();ends()});roll();ends();
+}
+</script>
+</body>
+</html>

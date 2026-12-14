@@ -26,16 +26,6 @@ function initMenu() {
   });
 }
 
-/* ---------- Delikatne pojawianie się sekcji ---------- */
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach(({ isIntersecting, target }) => {
-    if (!isIntersecting) return;
-    target.classList.add('in');
-    revealObserver.unobserve(target);
-  });
-}, { rootMargin: '0px 0px -8% 0px' });
-document.querySelectorAll('[data-reveal]').forEach((el) => revealObserver.observe(el));
-
 /* ---------- Formularz ---------- */
 const form = document.getElementById('form');
 if (form) initForm();

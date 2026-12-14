@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Layout 3: troje drzwi</title>
+<meta name="claude:search" content="Projekt strony pośrednika kredytowego jako klatki schodowej w kamienicy. Troje drzwi w żółtej ścianie otwiera się w 3D i pokazuje trzy oferty: kredyt na mieszkanie, refinansowanie i konto. Niżej schody z czarnym kotem i formularz w kształcie domofonu.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Work+Sans:wght@400..700&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}
+ul,ol{list-style:none}fieldset{border:0}legend{padding:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
+svg{display:block;max-width:100%}h1,h2,h3{text-wrap:balance}
+[hidden]{display:none!important}.nw{white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.fl label{display:block}.fl input:not([type=checkbox]){display:block;width:100%;min-height:54px;font-size:17px}
+.ck{display:grid;grid-template-columns:26px 1fr;gap:0 12px;align-items:start}.ck input{width:26px;height:26px;margin:0}.ck .er{grid-column:1/-1}
+.er:empty,.msg:empty{display:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{color-scheme:light;--w:#f8b91c;--w2:#e39e05;--k:#1d120a;--b:#1b3fc4;--r:#cf2f25;--g:#0b6b5d;--c:#fffdf6}
+body{background:var(--w);color:var(--k);font:450 17px/1.6 "Work Sans",system-ui,sans-serif}
+.w{width:min(1200px,100% - max(40px,10vw));margin-inline:auto}
+h1,h2,h3,.no{font-family:"Abril Fatface",Georgia,serif;font-weight:400;line-height:1.03}
+h1{font-size:clamp(42px,5vw,72px);letter-spacing:-.01em}h2{font-size:clamp(38px,4.8vw,68px)}
+:focus-visible{outline:4px solid var(--k);outline-offset:4px;border-radius:4px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:22px}
+header p{font-weight:700;line-height:1.3}header span{display:block;font-weight:450;font-size:15px}
+.pill{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;background:var(--k);color:#fff;font-weight:650;text-decoration:none;border-radius:8px;white-space:nowrap;flex:none}
+.hall{position:relative;overflow:hidden;background:linear-gradient(var(--w) 0 100%)}
+.top{display:grid;grid-template-columns:1.8fr 1fr;gap:20px 60px;align-items:end;padding-block:clamp(14px,2.4vw,34px) clamp(40px,4.4vw,60px)}
+.top p{font-size:19px;max-width:27em}
+/* ściana, lamperia i posadzka */
+.wall{position:relative;padding-bottom:104px}
+.wall::before{content:"";position:absolute;inset:46% 0 104px;background:var(--w2);border-top:7px solid var(--k)}
+.floor{position:absolute;left:0;right:0;bottom:0;height:104px;overflow:hidden;background:var(--c);border-top:12px solid var(--k);perspective:260px;perspective-origin:50% -20%}
+.floor::before{content:"";position:absolute;left:-60%;right:-60%;top:0;height:420px;transform-origin:50% 0;transform:rotateX(58deg);background:conic-gradient(var(--k) 25%,var(--c) 0 50%,var(--k) 0 75%,var(--c) 0) 50% 0/120px 120px}
+.doors{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(56px,7.5vw,112px)}
+.door{position:relative;height:480px;perspective:1500px;border:14px solid var(--k);border-bottom:0;background:var(--k)}
+.plate{position:absolute;left:50%;top:-50px;translate:-50% 0;background:var(--c);border:3px solid var(--k);border-radius:6px;padding:1px 13px;font-size:20px;z-index:3}
+.room{position:absolute;inset:0;background:var(--c);display:flex;flex-direction:column;padding:26px 22px 24px;overflow:hidden}
+.room::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% -10%,#ffe9a6,transparent 62%);opacity:0;transition:opacity .9s .25s}
+.open .room::before{opacity:1}.room>*{position:relative}
+.room h3{font-size:clamp(25px,2.2vw,31px)}
+.room ul{margin-top:16px;display:grid;gap:11px}.room li{line-height:1.4;padding-left:28px;position:relative}
+.room li::before{content:"";position:absolute;left:2px;top:3px;width:8px;height:14px;border:solid var(--d);border-width:0 4px 4px 0;rotate:42deg}
+.room a{margin-top:auto;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2;min-height:56px;background:var(--d);color:#fff;font-weight:650;border-radius:8px;text-decoration:none;transition:transform .2s;padding:6px 10px}.room a:hover{transform:scale(1.03)}
+.leaf{position:absolute;inset:0;width:100%;border:0;padding:0;background:var(--d);color:#fff;transform-origin:0 50%;transition:transform 1.1s cubic-bezier(.3,1.25,.45,1);z-index:2;transform-style:preserve-3d;backface-visibility:visible}
+.leaf:hover{transform:rotateY(-16deg)}.open .leaf{transform:rotateY(-101deg)}
+.leaf .pn{position:absolute;left:11%;right:11%;border:5px solid rgb(0 0 0 /.28);box-shadow:inset 5px 5px 0 rgb(255 255 255 /.16)}
+.leaf .p1{top:6%;height:36%;display:grid;place-items:center;padding:12px;font:400 clamp(23px,2.15vw,31px)/1.1 "Abril Fatface",serif}
+.leaf .p1{transition:color .15s .35s}.open .p1{color:transparent}.leaf .p2{top:57%;bottom:6%}
+.leaf .kn{position:absolute;right:7%;top:47%;width:46px;height:15px;border-radius:9px;background:#ffd560;box-shadow:0 5px 0 rgb(0 0 0 /.3);transition:rotate .25s;transform-origin:90% 50%}.leaf:hover .kn{rotate:-24deg}
+.leaf .sl{position:absolute;left:30%;right:30%;top:47.6%;height:13px;background:#ffd560;border-radius:3px}
+.leaf:focus-visible{outline-color:#fff;outline-offset:-10px}
+.mat{position:absolute;bottom:-58px;left:8%;right:8%;height:34px;background:var(--d);border:4px solid var(--k);transform:perspective(200px) rotateX(38deg);z-index:1}
+/* schody */
+.stairs{background:var(--c);padding-block:clamp(72px,9vw,130px) 0;overflow:hidden}
+.stairs .lead{font-size:19px;margin-top:18px;max-width:31em}
+.run{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end;margin-top:clamp(20px,4vw,50px);height:560px}
+.run li{background:var(--b);color:#fff;padding:26px 24px;border-top:14px solid var(--k);height:calc(240px + var(--i)*70px)}
+.run li:nth-child(2){background:var(--r)}.run li:nth-child(3){background:var(--g)}.run li:nth-child(4){background:var(--k);border-color:var(--w2)}
+.run h3{font-size:clamp(25px,2.2vw,31px)}.run p{margin-top:10px}
+.cat{position:absolute;width:104px;left:7%;bottom:240px;z-index:2}
+.walk .cat{animation:hop 7s cubic-bezier(.45,0,.4,1) forwards}
+@keyframes hop{0%,8%{left:7%;bottom:240px}16%{left:20%;bottom:370px}22%,34%{left:33%;bottom:310px}42%{left:45%;bottom:440px}48%,60%{left:58%;bottom:380px}68%{left:71%;bottom:510px}74%,100%{left:83%;bottom:450px}}
+.tail{transform-origin:20px 62px;animation:tail 1.8s ease-in-out infinite alternate}@keyframes tail{from{transform:rotate(-12deg)}to{transform:rotate(16deg)}}
+/* domofon */
+.bell{background:var(--b);color:#fff;padding-block:clamp(72px,9vw,130px)}
+.bell>.w{display:grid;grid-template-columns:1fr minmax(0,560px);gap:clamp(36px,7vw,110px);align-items:center}
+.bell .big{font-size:20px;margin:20px 0 30px;max-width:25em}.bell .pill{background:var(--w);color:var(--k);min-height:62px;font-size:21px;padding:0 28px}
+form{background:#d9dcdf;color:var(--k);border-radius:22px;padding:clamp(20px,3vw,34px);box-shadow:inset 0 0 0 5px #f6f7f8,inset 0 0 0 7px #9aa0a6,0 16px 0 rgb(0 0 0 /.28);display:grid;gap:18px}
+.gr{height:52px;border-radius:12px;background:radial-gradient(circle,#40464b 3px,transparent 3.6px) 0 0/17px 17px}
+.who{display:grid;gap:9px}.who label{display:grid;grid-template-columns:1fr 46px;align-items:center;gap:12px;background:var(--c);border-radius:8px;padding:5px 7px 5px 16px;min-height:56px;font-weight:600;cursor:pointer;line-height:1.25}
+.who input{appearance:none;width:42px;height:42px;margin:0;border-radius:50%;background:#b7bcc1;box-shadow:inset 0 0 0 4px #8a9096;cursor:pointer;transition:background .2s,box-shadow .2s}
+.who input:checked{background:var(--w);box-shadow:inset 0 0 0 4px #fff,0 0 0 4px var(--w),0 0 22px 6px rgb(248 185 28 /.8)}
+.who legend{font-weight:700;margin-bottom:9px}
+.fl label{font-weight:650;margin-bottom:5px}.ck label{font-weight:450;font-size:15px;line-height:1.45;margin:0}
+.fl input:not([type=checkbox]){border:0;border-radius:8px;background:#20262b;color:#ffe08a;padding:0 16px;box-shadow:inset 0 4px 0 #000}.ck input{accent-color:var(--b)}
+.er{color:#9c150c;font-weight:650;font-size:15px;margin-top:5px}.msg{font-weight:650}
+form>button{min-height:66px;border:0;border-radius:12px;background:var(--r);color:#fff;font-weight:700;font-size:20px;box-shadow:0 7px 0 #7d1610;transition:transform .12s,box-shadow .12s}form>button:hover{transform:translateY(2px);box-shadow:0 5px 0 #7d1610}form>button:active{transform:translateY(7px);box-shadow:none}
+.buzz{animation:bz .5s linear}@keyframes bz{0%,100%{translate:0}20%,60%{translate:-5px}40%,80%{translate:5px}}
+.hon{background:var(--w);padding-block:clamp(60px,7vw,100px)}.hon .w{display:grid;grid-template-columns:1fr 1.3fr;gap:24px 70px;align-items:center}.hon p{font-size:20px}
+footer{background:var(--k);color:#f5e7cf;font-size:15px;padding-block:44px}footer .w{display:grid;grid-template-columns:1fr 1fr;gap:18px 64px}
+@media(max-width:900px){
+.top,.bell>.w,.hon .w,footer .w{grid-template-columns:minmax(0,1fr)}
+.sc{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;width:100%;padding:64px 0 0;margin-top:-30px;scrollbar-width:none}
+.top{padding-bottom:24px}
+.doors{display:flex;gap:74px;width:max-content;padding-inline:56px 40px}.door{width:min(290px,74vw);height:540px;scroll-snap-align:center}
+.wall::before{inset:46% 0 104px}.mat{bottom:-50px}
+.run{height:auto;grid-template-columns:minmax(0,1fr);padding-top:80px}.run li{height:auto;margin-left:calc(var(--i)*18px);padding-block:22px 28px}
+.cat{width:88px;left:auto;right:12px;top:4px;bottom:auto}.walk .cat{animation:none}}
+@media(prefers-reduced-motion:reduce){.run .cat{left:83%;bottom:450px}}
+</style>
+</head>
+<body>
+<section class="hall">
+  <header class="w"><p>Tomasz Suski<span>Pośrednik kredytowy, Warszawa</span></p><a class="pill" href="tel:+48531662974">531 662 974</a></header>
+  <main class="w top"><h1>Otwórz drzwi do własnego mieszkania</h1><p>Kredyt hipoteczny, niższa rata albo nowe konto. Zapukaj w&nbsp;te drzwi, za którymi jest Twoja sprawa.</p></main>
+  <div class="wall"><div class="floor"></div><div class="sc" id="sc"><div class="doors w">
+    <div class="door" style="--d:var(--b)"><span class="plate no">1</span><div class="room"><h3>Kupujesz mieszkanie</h3><ul><li>Sprawdzimy zdolność, zanim wpłacisz zadatek</li><li>Rynek pierwotny i&nbsp;wtórny</li><li>Jedna lista dokumentów, sprawdzona przeze mnie</li><li>Umowa przeczytana razem przed podpisem</li></ul><a href="#formularz" data-o="1">Chcę kupić mieszkanie</a></div><button class="leaf" type="button" aria-expanded="false"><span class="pn p1">Kupuję mieszkanie</span><span class="sl"></span><span class="kn"></span><span class="pn p2"></span></button><span class="mat"></span></div>
+    <div class="door" style="--d:var(--r)"><span class="plate no">2</span><div class="room"><h3>Masz już kredyt</h3><ul><li>Przejrzymy obecną umowę i&nbsp;opłaty</li><li>Policzymy, czy przeniesienie się opłaca</li><li>Jeśli nie, powiem to wprost</li><li>Jeśli tak, przygotuję wniosek</li></ul><a href="#formularz" data-o="2">Chcę niższą ratę</a></div><button class="leaf" type="button" aria-expanded="false"><span class="pn p1">Chcę niższą ratę</span><span class="sl"></span><span class="kn"></span><span class="pn p2"></span></button><span class="mat"></span></div>
+    <div class="door" style="--d:var(--g)"><span class="plate no">3</span><div class="room"><h3>Potrzebujesz konta</h3><ul><li>Konto osobiste na co dzień i&nbsp;do spłaty rat</li><li>Rachunek oszczędnościowy na wkład własny</li><li>Opłaty wyjaśnione przed otwarciem</li><li>Pomoc przy wniosku</li></ul><a href="#formularz" data-o="3">Chcę założyć konto</a></div><button class="leaf" type="button" aria-expanded="false"><span class="pn p1">Zakładam konto</span><span class="sl"></span><span class="kn"></span><span class="pn p2"></span></button><span class="mat"></span></div>
+  </div></div></div>
+</section>
+<section class="stairs"><div class="w"><h2>Cztery stopnie i&nbsp;jesteś u&nbsp;siebie</h2><p class="lead">Ty wybierasz mieszkanie. Ja pilnuję banku, terminów i&nbsp;papierów.</p>
+  <ol class="run" id="run">
+    <li style="--i:0"><h3>Rozmawiamy</h3><p>O&nbsp;dochodach, wkładzie własnym i&nbsp;planach. Bezpłatnie.</p></li><li style="--i:1"><h3>Dobieramy kredyt</h3><p>Kwota, okres i&nbsp;rata, przy której śpisz spokojnie.</p></li><li style="--i:2"><h3>Zbieramy dokumenty</h3><p>Dostajesz listę, a&nbsp;ja sprawdzam komplet, zanim trafi do banku.</p></li><li style="--i:3"><h3>Podpisujesz</h3><p>Wiesz, co oznacza każdy punkt umowy. Zostaje odebrać klucze.</p></li>
+    <li class="cat" hidden></li>
+  </ol></div></section>
+<section class="bell" id="formularz"><div class="w"><div><h2>Zadzwoń, otworzę</h2><p class="big">Wybierz sprawę i&nbsp;zostaw numer. Oddzwonię i&nbsp;powiem, jaki jest pierwszy krok. Rozmowa nic nie kosztuje.</p><a class="pill" href="tel:+48531662974">531 662 974</a></div>
+  <form id="f" novalidate><div class="gr"></div><fieldset class="who"><legend>Do kogo dzwonisz?</legend>
+    <label for="o1">Kredyt na mieszkanie<input type="radio" name="oferta" id="o1" value="1" checked></label><label for="o2">Refinansowanie<input type="radio" name="oferta" id="o2" value="2"></label><label for="o3">Konto i&nbsp;oszczędności<input type="radio" name="oferta" id="o3" value="3"></label></fieldset>
+    <div class="fl"><label for="imie">Imię</label><input id="imie" name="imie" autocomplete="given-name" maxlength="80" aria-describedby="e-imie"><p class="er" id="e-imie"></p></div>
+<div class="fl"><label for="telefon">Telefon</label><input id="telefon" name="telefon" type="tel" autocomplete="tel" maxlength="20" aria-describedby="e-telefon"><p class="er" id="e-telefon"></p></div>
+<div class="fl"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" maxlength="150" aria-describedby="e-email"><p class="er" id="e-email"></p></div>
+<div class="fl ck"><input id="zgoda" name="zgoda" type="checkbox" aria-describedby="e-zgoda"><label for="zgoda">Zgadzam się na przetwarzanie moich danych w&nbsp;celu kontaktu i&nbsp;umówienia konsultacji.</label><p class="er" id="e-zgoda"></p></div><button>Dzwonię</button><p class="msg" role="status"></p></form></div></section>
+<section class="hon"><div class="w"><h2>Jeden bank, jasne zasady</h2><p>Współpracuję z&nbsp;jednym bankiem, to Przykładowy Bank. Nie obiecuję porównania całego rynku. Obiecuję, że zrozumiesz warunki, zanim cokolwiek podpiszesz.</p></div></section>
+<footer><div class="w"><p>Tomasz Suski, pośrednik kredytowy, Warszawa. Wpis do rejestru KNF: numer do uzupełnienia. Działa jako powiązany pośrednik kredytowy na rzecz: Przykładowy Bank.</p>
+<p>Treści na stronie mają charakter informacyjny i&nbsp;nie są ofertą w&nbsp;rozumieniu Kodeksu cywilnego. Decyzję o&nbsp;udzieleniu kredytu podejmuje bank.</p></div></footer>
+<script>
+{
+const F=document.getElementById('f'),E=F.elements,DEMO='To podgląd projektu, więc zgłoszenie nie zostało wysłane. Zadzwoń: 531 662 974.';
+const T={imie:()=>E.imie.value.trim().length>1?'':'Wpisz swoje imię.',
+telefon:()=>/^(?:\+48|0048|48)?[1-9]\d{8}$/.test(E.telefon.value.replace(/[\s().-]/g,''))?'':'Podaj 9 cyfr, np. 600 100 200.',
+email:()=>/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(E.email.value.trim())?'':'Sprawdź adres, np. anna@poczta.pl.',
+zgoda:()=>E.zgoda.checked?'':'Zaznacz zgodę, żeby wysłać zgłoszenie.'};
+const chk=n=>{const m=T[n]();document.getElementById('e-'+n).textContent=m;E[n].setAttribute('aria-invalid',String(!!m));return !m};
+F.addEventListener('focusout',e=>{if(T[e.target.name]&&e.target.type!=='checkbox'&&e.target.value)chk(e.target.name)});
+F.addEventListener('input',e=>{if(e.target.getAttribute('aria-invalid')==='true')chk(e.target.name)});
+F.addEventListener('submit',e=>{e.preventDefault();const bad=Object.keys(T).filter(n=>!chk(n));if(bad.length){E[bad[0]].focus();return}
+F.querySelector('.msg').textContent=DEMO;F.dispatchEvent(new Event('wyslane'))});
+const CALM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const D=[...document.querySelectorAll('.door')],sync=d=>{const o=d.classList.contains('open');const l=d.querySelector('.leaf');l.setAttribute('aria-expanded',o);d.querySelector('.room').inert=!o;l.setAttribute('aria-label',(o?'Zamknij drzwi: ':'Otwórz drzwi: ')+l.querySelector('.p1').textContent)};
+const open=(d,v)=>{d.classList.toggle('open',v);sync(d)};
+D.forEach(d=>{sync(d);d.querySelector('.leaf').addEventListener('click',()=>open(d,!d.classList.contains('open')))});
+setTimeout(()=>open(D[0],true),CALM?0:700);
+document.querySelectorAll('[data-o]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('o'+a.dataset.o).checked=true}));
+// kot wchodzi po schodach, gdy zobaczysz tę sekcję
+const run=document.getElementById('run');run.querySelector('.cat').outerHTML=`<li class="cat" role="presentation" style="background:none;border:0;padding:0;height:auto;margin:0"><svg viewBox="0 0 104 84" aria-hidden="true"><path class="tail" d="M20 64C2 60 2 34 14 22" stroke="#1d120a" stroke-width="9" fill="none" stroke-linecap="round"/><path fill="#1d120a" d="M14 84V62c0-16 12-22 28-22h18V14l10 9h13l10-9v24c0 9-6 14-12 15v31H70V66H36v18z"/><circle cx="72" cy="33" r="3" fill="#f8b91c"/><circle cx="84" cy="33" r="3" fill="#f8b91c"/></svg></li>`;
+const eye=new IntersectionObserver(e=>{if(e[0].isIntersecting){run.classList.add('walk');eye.disconnect()}},{threshold:.5});eye.observe(run);
+F.addEventListener('submit',()=>{F.classList.remove('buzz');F.offsetWidth;F.classList.add('buzz')});
+}
+</script>
+</body>
+</html>

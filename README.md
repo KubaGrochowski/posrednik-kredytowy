@@ -1,6 +1,6 @@
 # Strona pośrednika kredytowego
 
-Statyczna strona: wgraj pliki na dowolny hosting (bez `.claude` i `README.md`).
+Statyczna strona: wgraj pliki na dowolny hosting (bez `.claude`, `propozycje` i `README.md`).
 
 ## 1. Stałe w `script.js`
 
@@ -15,29 +15,32 @@ Dopóki `FORM_ENDPOINT` zawiera `TWOJE_ID`, formularz informuje, że zgłoszenie
 
 | Placeholder | Na co zmienić |
 | --- | --- |
-| `[Miasto]` | miasto w mianowniku, np. Kraków |
-| `[Mieście]` | miasto w miejscowniku, np. Krakowie |
 | `kontakt@example.pl` | e-mail (zamień przed domeną) |
 | `www.example.pl` | domena |
-| `[X]`, `[Y]` | lata doświadczenia, liczba kredytów |
 | `[Nazwa działalności]`, `[NIP]`, `[ulica i numer]`, `[kod pocztowy]` | dane firmy |
 | `[nr KNF]` | numer w rejestrze KNF |
 | `[okres przechowywania]` | polityka prywatności, np. 12 miesięcy |
 | `Przykładowy Bank` | jak `BANK_NAME`; tekst widoczny bez JavaScriptu |
 | `9:00–17:00` i `Mo-Fr 09:00-17:00` | godziny pracy (strona i dane strukturalne) |
 
-Tytuł strony zmieści się w 60 znakach, jeśli nazwa miasta ma do 5 znaków; przy dłuższej skróć go, np. usuń „– kredyt hipoteczny”.
-
-## 3. Zdjęcia w folderze `img`
+## 3. Zdjęcie w folderze `img`
 
 | Plik | Wymiary |
 | --- | --- |
 | `doradca.webp` | 800 × 880, portret |
-| `o-mnie.webp` | 880 × 660, np. przy biurku |
 
 `og.png` nie zawiera danych klienta i może zostać.
 
-## 4. Przed publikacją
+## 4. Animacje
+
+| Plik | Co robi |
+| --- | --- |
+| `miasto.js` | żyjące miasto na starcie i ulica nad stopką (canvas) |
+| `ruch.js` | przejścia między sekcjami, wejścia elementów, karuzela |
+
+Przycisk pauzy zatrzymuje ruch tła. Gdy ktoś ma w systemie wyłączone animacje, strona jest nieruchoma i w pełni czytelna.
+
+## 5. Przed publikacją
 
 - Sprawdź tekst „O mnie” i obie polityki. To wzory, polityki powinien przejrzeć prawnik.
 - Wyślij zgłoszenie testowe i sprawdź skrzynkę, także spam.

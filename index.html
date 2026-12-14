@@ -3,34 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pośrednik kredytowy [Miasto] – kredyt hipoteczny | Tomasz Suski</title>
-  <meta name="description" content="Kredyt hipoteczny [Miasto]: pośrednik kredytowy przeprowadzi Cię od analizy zdolności do podpisania umowy. Umów bezpłatną konsultację.">
+  <title>Pośrednik kredytowy Warszawa – kredyt hipoteczny | T. Suski</title>
+  <meta name="description" content="Kredyt hipoteczny Warszawa: pośrednik kredytowy przeprowadzi Cię od analizy zdolności do podpisania umowy. Umów bezpłatną konsultację.">
   <link rel="canonical" href="https://www.example.pl/">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#F7F5F0">
+  <meta name="theme-color" content="#0C0F0D">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pl_PL">
   <meta property="og:site_name" content="Tomasz Suski – pośrednik kredytowy">
   <meta property="og:url" content="https://www.example.pl/">
-  <meta property="og:title" content="Pośrednik kredytowy [Miasto] – kredyt hipoteczny">
+  <meta property="og:title" content="Pośrednik kredytowy Warszawa – kredyt hipoteczny">
   <meta property="og:description" content="Pomoc w uzyskaniu kredytu hipotecznego na mieszkanie, od analizy zdolności do podpisania umowy.">
   <meta property="og:image" content="https://www.example.pl/img/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Kredyt hipoteczny na mieszkanie. Pośrednik kredytowy.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Pośrednik kredytowy [Miasto] – kredyt hipoteczny">
+  <meta name="twitter:title" content="Pośrednik kredytowy Warszawa – kredyt hipoteczny">
   <meta name="twitter:description" content="Pomoc w uzyskaniu kredytu hipotecznego na mieszkanie, od analizy zdolności do podpisania umowy.">
   <meta name="twitter:image" content="https://www.example.pl/img/og.png">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Serif:wght@500&family=Inter:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@500&family=Onest:wght@400..700&display=swap">
   <link rel="stylesheet" href="style.css">
-  <script>document.documentElement.classList.add('js')</script>
   <script src="script.js" defer></script>
+  <script src="miasto.js" defer></script>
+  <script src="ruch.js" defer></script>
 
   <script type="application/ld+json">
   {
@@ -51,10 +52,10 @@
           "@type": "PostalAddress",
           "streetAddress": "[ulica i numer]",
           "postalCode": "[kod pocztowy]",
-          "addressLocality": "[Miasto]",
+          "addressLocality": "Warszawa",
           "addressCountry": "PL"
         },
-        "areaServed": { "@type": "City", "name": "[Miasto]" },
+        "areaServed": { "@type": "City", "name": "Warszawa" },
         "openingHours": "Mo-Fr 09:00-17:00",
         "employee": { "@id": "https://www.example.pl/#doradca" },
         "hasOfferCatalog": {
@@ -81,126 +82,142 @@
 </head>
 <body>
   <a class="skip" href="#tresc">Przejdź do treści</a>
+  <div id="postep" aria-hidden="true"></div>
 
   <header class="top">
     <div class="wrap top-row">
-      <a class="brand" href="#start"><strong>Tomasz Suski</strong> <span>Pośrednik kredytowy</span></a>
-      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i><i></i></button>
+      <a class="brand" href="#start"><strong>Tomasz Suski</strong><span>kredyty<br>konta</span></a>
       <nav id="menu" aria-label="Główna nawigacja">
-        <a href="#o-mnie">O&nbsp;mnie</a>
+        <a href="#start">Start</a>
         <a href="#oferta">Oferta</a>
+        <a href="#o-mnie">O&nbsp;mnie</a>
         <a href="#kontakt">Kontakt</a>
-        <a class="btn" href="#kontakt">Umów bezpłatną konsultację</a>
       </nav>
+      <a class="phone" href="tel:+48531662974" aria-label="Zadzwoń: 531 662 974"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></i><span><small>Zadzwoń</small>531&nbsp;662&nbsp;974</span></a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i><i></i></button>
     </div>
   </header>
 
   <main id="tresc" tabindex="-1">
-    <section class="hero" id="start" aria-labelledby="h-start">
-      <div class="wrap hero-grid">
-        <div>
-          <h1 id="h-start">Kredyt hipoteczny na mieszkanie w&nbsp;[Mieście] – bez stresu i&nbsp;papierologii</h1>
-          <p class="lead">Przeprowadzę Cię przez cały proces, od wniosku do podpisania umowy. Policzymy zdolność, przygotujemy dokumenty i&nbsp;omówimy każdy koszt, zanim podejmiesz decyzję.</p>
-          <div class="actions">
-            <a class="btn" href="#oferta">Wybierz ofertę</a>
-            <a class="btn btn-line" href="tel:+48531662974">Zadzwoń: <span class="num">531&nbsp;662&nbsp;974</span></a>
-          </div>
-        </div>
-        <figure class="photo">
-          <img src="img/doradca.webp" width="800" height="880" alt="Tomasz Suski, pośrednik kredytowy w [Mieście]" fetchpriority="high">
-          <figcaption><strong>Tomasz Suski</strong><span>Rejestr KNF: <span class="num">[nr KNF]</span></span></figcaption>
-        </figure>
-      </div>
+    <section class="hero dark" id="start" aria-labelledby="h-start">
+      <canvas data-miasto="start" aria-hidden="true"></canvas>
       <div class="wrap">
-        <ul class="trust">
-          <li>[X] lat doświadczenia</li>
-          <li>[Y] zrealizowanych kredytów</li>
-          <li>Bezpłatna konsultacja</li>
+        <h1 id="h-start"><span><b>Kredyt hipoteczny,</b></span> <span><b>który rozumiesz</b></span></h1>
+        <p class="lead">Kredyt na mieszkanie, refinansowanie i&nbsp;konta bankowe. Prowadzę Cię od pierwszej rozmowy do podpisania umowy, w&nbsp;Warszawie i&nbsp;okolicach.</p>
+        <a class="btn" href="#oferta">Zobacz ofertę<svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 7h18M12 1l6 6-6 6"/></svg></a>
+        <p class="zero"><span>konsultacja za</span> <span class="an"><span class="roll" aria-hidden="true"><i>9<br>8<br>7<br>6<br>5<br>4<br>3<br>2<br>1<br>0</i></span><span class="sr">0</span> zł</span> <span>bez zobowiązań</span></p>
+      </div>
+      <button id="pauza" type="button" aria-label="Zatrzymaj animację tła" hidden></button>
+    </section>
+
+    <div class="mq" aria-hidden="true"><div><span>Kredyt hipoteczny</span><span>Rynek pierwotny</span><span>Rynek wtórny</span><span>Zdolność kredytowa</span><span>Wkład własny</span><span>Refinansowanie</span><span>Konto osobiste</span><span>Rachunek oszczędnościowy</span></div></div>
+
+    <section class="section mist" id="oferta" aria-labelledby="h-oferta">
+      <div class="wrap">
+        <div class="head">
+          <p class="kic">Oferta</p>
+          <h2 id="h-oferta" data-slowa>W&nbsp;czym mogę pomóc</h2>
+          <p data-wejscie>Od sprawdzenia zdolności po konto do spłaty rat. Wybierz temat, a&nbsp;formularz ustawi się sam.</p>
+        </div>
+        <ul class="cards" data-kolejno>
+          <li><a href="#kontakt" data-offer="01"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><path d="M6 24 26 7l20 17M11 20v25h30V20"/><path class="c" d="M21 45V31h10v14"/></svg><h3>Kredyt na mieszkanie</h3><p>Rynek pierwotny i&nbsp;wtórny. Wniosek, terminy i&nbsp;kontakt z&nbsp;bankiem po mojej stronie.</p><span class="ar"><svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 7h18M12 1l6 6-6 6"/></svg></span></a></li>
+          <li><a href="#kontakt" data-offer="01"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><path d="M8 6v40h38"/><path class="c" d="M14 38 24 27l8 6 13-17M36 16h9v9"/></svg><h3>Zdolność kredytowa</h3><p>Sprawdzimy, na jaki kredyt Cię stać, zanim wpłacisz zadatek.</p><span class="ar"><svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 7h18M12 1l6 6-6 6"/></svg></span></a></li>
+          <li><a href="#kontakt" data-offer="01"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><path d="M12 5h19l10 10v32H12zM31 5v10h10"/><path class="c" d="M19 28l5 5 10-11"/></svg><h3>Wkład i&nbsp;dokumenty</h3><p>Omówimy wkład własny. Dostaniesz jedną listę papierów, a&nbsp;ja sprawdzę komplet.</p><span class="ar"><svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 7h18M12 1l6 6-6 6"/></svg></span></a></li>
+          <li><a href="#kontakt" data-offer="02"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="20"/><path class="c" d="M26 13v26M18 31l8 8 8-8"/></svg><h3>Refinansowanie kredytu</h3><p>Policzymy, czy przeniesienie kredytu obniży ratę i&nbsp;ile będzie kosztować.</p><span class="ar"><svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 7h18M12 1l6 6-6 6"/></svg></span></a></li>
+          <li><a href="#kontakt" data-offer="03"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><rect x="5" y="11" width="42" height="30" rx="5"/><path class="c" d="M5 20h42M12 32h12"/></svg><h3>Konto osobiste</h3><p>Do codziennych płatności i&nbsp;spłaty rat. Opłaty poznasz przed otwarciem.</p><span class="ar"><svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 7h18M12 1l6 6-6 6"/></svg></span></a></li>
+          <li><a href="#kontakt" data-offer="03"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><path d="M5 27a17 14 0 0 1 31-8l7-3-1 8a15 15 0 0 1 4 4v8h-5l-4 5v5h-7v-4H20v4h-7v-7a14 14 0 0 1-8-12z"/><path class="c" d="M17 18a14 12 0 0 1 11-1M38 26h.1"/></svg><h3>Rachunek oszczędnościowy</h3><p>Na wkład własny albo poduszkę finansową. Pomogę przejść przez wniosek.</p><span class="ar"><svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 7h18M12 1l6 6-6 6"/></svg></span></a></li>
         </ul>
       </div>
     </section>
 
-    <section class="section white" id="o-mnie" aria-labelledby="h-o-mnie">
-      <div class="wrap">
-        <div class="about" data-reveal>
-          <img src="img/o-mnie.webp" width="880" height="660" alt="Tomasz Suski podczas rozmowy o kredycie hipotecznym" loading="lazy">
-          <div class="prose">
-            <h2 id="h-o-mnie">O&nbsp;mnie</h2>
-            <p>Nazywam się Tomasz Suski i&nbsp;pomagam zrozumieć kredyt, zanim go podpiszesz. Pracuję jako pośrednik kredytowy w&nbsp;[Mieście] i&nbsp;okolicach.</p>
-            <p>Zaczynam od liczb: dochodów, wkładu własnego i&nbsp;miesięcznych wydatków. Dopiero potem rozmawiamy o&nbsp;wniosku. Jeśli zdolność kredytowa jest za niska, mówię o&nbsp;tym od razu i&nbsp;pokazuję, co można poprawić.</p>
-            <p>Współpracuję z&nbsp;jednym bankiem: <span data-bank>Przykładowy Bank</span>. Nie porównuję więc ofert całego rynku, za to dokładnie znam jego procedury, wymagane dokumenty i&nbsp;terminy. Pomagam też przy refinansowaniu kredytu oraz zakładaniu rachunków bankowych.</p>
+    <section class="section" id="o-mnie" aria-labelledby="h-o-mnie">
+      <div class="wrap about">
+        <figure class="pic" data-wejscie>
+          <div><img src="img/doradca.webp" width="800" height="880" alt="Tomasz Suski, pośrednik kredytowy w Warszawie" loading="lazy"></div>
+          <figcaption class="badge"><span class="an">1</span><small>bank, którego<br>zasady znam</small></figcaption>
+        </figure>
+        <div>
+          <p class="kic">O&nbsp;mnie</p>
+          <h2 id="h-o-mnie" data-slowa>Jedna osoba od początku do końca</h2>
+          <div class="txt" data-wejscie>
+            <p><b>Tomasz Suski</b>, pośrednik kredytowy z&nbsp;Warszawy. Zaczynam od liczb: dochodów, wkładu własnego i&nbsp;miesięcznych wydatków. Dopiero potem rozmawiamy o&nbsp;wniosku.</p>
+            <p>Współpracuję z&nbsp;jednym bankiem, to <span data-bank>Przykładowy Bank</span>. Nie porównuję całego rynku, za to dokładnie tłumaczę warunki, które dostajesz.</p>
           </div>
+          <ul class="ticks" data-kolejno>
+            <li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#0c0f0d"/><path d="M6.5 11.5l3 3 6-7" stroke="#25d171" stroke-width="2.2" fill="none"/></svg><b>Bezpłatna konsultacja</b>, po której znasz następny krok.</li>
+            <li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#0c0f0d"/><path d="M6.5 11.5l3 3 6-7" stroke="#25d171" stroke-width="2.2" fill="none"/></svg><b>Jeden numer telefonu</b> na całą drogę, bez infolinii.</li>
+            <li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#0c0f0d"/><path d="M6.5 11.5l3 3 6-7" stroke="#25d171" stroke-width="2.2" fill="none"/></svg><b>Umowa przeczytana razem</b>, zanim ją podpiszesz.</li>
+            <li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#0c0f0d"/><path d="M6.5 11.5l3 3 6-7" stroke="#25d171" stroke-width="2.2" fill="none"/></svg><b>Szczera odpowiedź</b>, także gdy na kredyt jest za wcześnie.</li>
+          </ul>
         </div>
-
-        <h3 class="steps-title" id="h-kroki">Jak wygląda współpraca</h3>
-        <ol class="steps" aria-labelledby="h-kroki" data-reveal>
-          <li><h4>Rozmowa i&nbsp;analiza zdolności</h4><p>Sprawdzamy dochody, zobowiązania i&nbsp;wkład własny.</p></li>
-          <li><h4>Dobór oferty</h4><p>Omawiamy kwotę, okres spłaty, oprocentowanie i&nbsp;koszty.</p></li>
-          <li><h4>Kompletowanie dokumentów</h4><p>Dostajesz listę, a&nbsp;ja sprawdzam komplet przed złożeniem.</p></li>
-          <li><h4>Podpisanie umowy</h4><p>Czytamy umowę razem i&nbsp;wyjaśniam każdy zapis.</p></li>
-        </ol>
       </div>
     </section>
 
-    <section class="section" id="oferta" aria-labelledby="h-oferta">
+    <section class="section dark steps-bg" data-panel aria-labelledby="h-kroki">
       <div class="wrap">
         <div class="head">
-          <h2 id="h-oferta">Oferta</h2>
-          <p>Wybierz temat rozmowy. Warunki poznasz na konsultacji, bo zależą od Twojej sytuacji i&nbsp;decyzji banku.</p>
+          <p class="kic">Przebieg</p>
+          <h2 id="h-kroki" data-slowa>Jak dojdziemy do umowy</h2>
+          <p data-wejscie>Na każdym etapie wiesz, co robisz Ty, a&nbsp;co biorę na siebie.</p>
         </div>
-        <div class="cards">
-          <article class="card" data-reveal>
-            <p class="no">01</p>
-            <h3>Kredyt hipoteczny na zakup mieszkania</h3>
-            <dl class="rows">
-              <div><dt>Rynek</dt><dd>pierwotny i&nbsp;wtórny</dd></div>
-              <div><dt>Zdolność kredytowa</dt><dd>analiza</dd></div>
-              <div><dt>Wkład własny</dt><dd>pomoc</dd></div>
-              <div><dt>Dokumenty</dt><dd>lista i&nbsp;kontrola</dd></div>
-            </dl>
-            <a class="btn btn-line" href="#kontakt" data-offer="01" aria-label="Wybieram tę ofertę: 01, kredyt hipoteczny na zakup mieszkania">Wybieram tę ofertę</a>
-          </article>
-          <article class="card" data-reveal>
-            <p class="no">02</p>
-            <h3>Refinansowanie kredytu hipotecznego</h3>
-            <dl class="rows">
-              <div><dt>Obecna umowa</dt><dd>analiza</dd></div>
-              <div><dt>Kredyt</dt><dd>przeniesienie</dd></div>
-              <div><dt>Cel</dt><dd>obniżenie raty</dd></div>
-              <div><dt>Koszty zmiany</dt><dd>wyliczenie</dd></div>
-            </dl>
-            <a class="btn btn-line" href="#kontakt" data-offer="02" aria-label="Wybieram tę ofertę: 02, refinansowanie kredytu hipotecznego">Wybieram tę ofertę</a>
-          </article>
-          <article class="card" data-reveal>
-            <p class="no">03</p>
-            <h3>Konto osobiste i&nbsp;rachunek oszczędnościowy</h3>
-            <dl class="rows">
-              <div><dt>Bank</dt><dd data-bank>Przykładowy Bank</dd></div>
-              <div><dt>Rachunek</dt><dd>pomoc w&nbsp;założeniu</dd></div>
-              <div><dt>Obsługa kredytu</dt><dd>konto do rat</dd></div>
-              <div><dt>Opłaty</dt><dd>omówienie</dd></div>
-            </dl>
-            <a class="btn btn-line" href="#kontakt" data-offer="03" aria-label="Wybieram tę ofertę: 03, konto osobiste i rachunek oszczędnościowy">Wybieram tę ofertę</a>
-          </article>
+        <ol class="steps" id="etapy" tabindex="0" aria-label="Etapy współpracy" data-kolejno>
+          <li><span class="an" aria-hidden="true">1</span><h3>Rozmowa</h3><p>Opowiadasz o&nbsp;planach i&nbsp;budżecie. Odpowiadam na pytania i&nbsp;mówię, co realne.</p></li>
+          <li><span class="an" aria-hidden="true">2</span><h3>Zdolność</h3><p>Liczymy dochody, raty i&nbsp;limity. Wiesz, jakich mieszkań szukać.</p></li>
+          <li><span class="an" aria-hidden="true">3</span><h3>Dobór kredytu</h3><p>Kwota, okres, oprocentowanie i&nbsp;koszty. Omawiamy każdy wariant.</p></li>
+          <li><span class="an" aria-hidden="true">4</span><h3>Dokumenty</h3><p>Zbierasz papiery z&nbsp;listy, ja sprawdzam je przed złożeniem.</p></li>
+          <li><span class="an" aria-hidden="true">5</span><h3>Decyzja</h3><p>Pilnuję wniosku i&nbsp;odpowiadam na pytania analityka.</p></li>
+          <li><span class="an" aria-hidden="true">6</span><h3>Umowa</h3><p>Czytamy ją razem. Podpisujesz, gdy wszystko jest jasne.</p></li>
+        </ol>
+        <div class="rail" id="tor" aria-hidden="true"><svg width="92" height="36" viewBox="0 0 92 36"><path d="M44 12 52 5l-4-4" stroke="#8d9a92" stroke-width="1.5" fill="none"/><path fill="#0a8040" d="M2 12h78a10 10 0 0 1 10 10v10H2z"/><path fill="#f2f3dc" d="M7 16h13v9H7zM24 16h13v9H24zM41 16h13v9H41zM58 16h13v9H58zM75 16h5a5 5 0 0 1 5 5v4H75z"/><path fill="#fff" d="M2 28h88v2H2z"/><path fill="#000" d="M12 32h14v4H12zM64 32h14v4H64z"/></svg></div>
+        <div class="ctl">
+          <button type="button" id="wstecz" aria-label="Poprzednie etapy"><svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 7H2M8 1 2 7l6 6"/></svg></button>
+          <button type="button" id="dalej" aria-label="Następne etapy"><svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 7h18M12 1l6 6-6 6"/></svg></button>
         </div>
       </div>
     </section>
 
-    <section class="section white" id="kontakt" aria-labelledby="h-kontakt">
+    <section class="section" aria-labelledby="h-start-rozmowy">
+      <div class="wrap">
+        <div class="head">
+          <p class="kic">Przygotowanie</p>
+          <h2 id="h-start-rozmowy" data-slowa>Co mieć pod ręką</h2>
+          <p data-wejscie>Na pierwszą rozmowę wystarczą przybliżone liczby.</p>
+        </div>
+        <ul class="five" data-kolejno>
+          <li><b>Dochód</b><span>kwota i&nbsp;rodzaj umowy</span></li>
+          <li><b>Wkład</b><span>ile masz odłożone</span></li>
+          <li><b>Raty</b><span>kredyty i&nbsp;limity kart</span></li>
+          <li><b>Cena</b><span>budżet na mieszkanie</span></li>
+          <li><b>Termin</b><span>kiedy chcesz kupić</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section dark contact-bg" id="kontakt" data-panel aria-labelledby="h-kontakt">
       <div class="wrap contact">
         <div>
-          <h2 id="h-kontakt">Umów bezpłatną konsultację</h2>
+          <p class="kic">Kontakt</p>
+          <h2 id="h-kontakt" data-slowa>Porozmawiajmy o&nbsp;Twoim kredycie</h2>
+          <p class="txt" data-wejscie>Zostaw numer albo zadzwoń od razu. Powiem, jaki jest pierwszy krok w&nbsp;Twojej sytuacji.</p>
+          <ul class="places" data-kolejno>
+            <li><a href="tel:+48531662974"><i></i><span><b data-phone>531&nbsp;662&nbsp;974</b><small>telefon, pon.–pt. 9:00–17:00</small></span></a></li>
+            <li><a href="mailto:kontakt@example.pl"><i></i><span><b>kontakt@example.pl</b><small>e-mail</small></span></a></li>
+            <li><div><i></i><span><b>Warszawa i&nbsp;okolice</b><small>[ulica i numer], [kod pocztowy] Warszawa</small></span></div></li>
+          </ul>
+        </div>
+        <div class="formbox" data-wejscie>
           <noscript><p class="notice">Formularz wymaga włączonego JavaScriptu. Zadzwoń: <a href="tel:+48531662974">531&nbsp;662&nbsp;974</a>.</p></noscript>
 
           <!-- Adres wysyłki ustawia stała FORM_ENDPOINT w script.js -->
           <form id="form" method="post">
+            <h3>Umów bezpłatną konsultację</h3>
             <p class="hint">Pola z&nbsp;gwiazdką (<span class="req">*</span>) są wymagane.</p>
             <fieldset aria-describedby="e-oferta">
-              <legend>Wybór oferty <span class="req">*</span></legend>
+              <legend>Temat <span class="req">*</span></legend>
               <div class="tiles">
-                <label class="tile"><input type="radio" name="oferta" value="01 – Kredyt hipoteczny na zakup mieszkania" data-no="01" required><span><b>01</b> Kredyt na zakup mieszkania</span></label>
-                <label class="tile"><input type="radio" name="oferta" value="02 – Refinansowanie kredytu hipotecznego" data-no="02" required><span><b>02</b> Refinansowanie kredytu</span></label>
-                <label class="tile"><input type="radio" name="oferta" value="03 – Konto osobiste i rachunek oszczędnościowy" data-no="03" required><span><b>03</b> Konto i&nbsp;rachunek oszczędnościowy</span></label>
+                <label class="tile"><input type="radio" name="oferta" value="01 – Kredyt hipoteczny na zakup mieszkania" data-no="01" required checked><span>Mieszkanie</span></label>
+                <label class="tile"><input type="radio" name="oferta" value="02 – Refinansowanie kredytu hipotecznego" data-no="02" required><span>Niższa rata</span></label>
+                <label class="tile"><input type="radio" name="oferta" value="03 – Konto osobiste i rachunek oszczędnościowy" data-no="03" required><span>Konto</span></label>
               </div>
               <p class="err" id="e-oferta"></p>
             </fieldset>
@@ -210,12 +227,12 @@
               <input id="imie" name="imie" type="text" autocomplete="given-name" maxlength="80" required aria-describedby="e-imie">
               <p class="err" id="e-imie"></p>
             </div>
-            <div class="field">
+            <div class="field half">
               <label for="telefon">Telefon <span class="req">*</span></label>
               <input class="num" id="telefon" name="telefon" type="tel" autocomplete="tel" maxlength="20" required aria-describedby="e-telefon">
               <p class="err" id="e-telefon"></p>
             </div>
-            <div class="field">
+            <div class="field half">
               <label for="email">E-mail <span class="req">*</span></label>
               <input id="email" name="email" type="email" autocomplete="email" maxlength="150" required aria-describedby="e-email">
               <p class="err" id="e-email"></p>
@@ -224,49 +241,40 @@
               <label for="kwota">Szacowana kwota kredytu (zł)</label>
               <div class="money"><input class="num" id="kwota" name="kwota" type="text" inputmode="numeric" autocomplete="off" placeholder="350&nbsp;000"><span aria-hidden="true">zł</span></div>
             </div>
-            <div class="field wide">
+            <div class="field">
               <label for="wiadomosc">Wiadomość</label>
               <textarea id="wiadomosc" name="wiadomosc" rows="4" maxlength="2000" aria-describedby="h-wiadomosc"></textarea>
               <p class="hint" id="h-wiadomosc">Nie podawaj numeru PESEL, dowodu ani rachunku.</p>
             </div>
             <div class="trap" aria-hidden="true"><label>Nie wypełniaj <input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
-            <div class="wide">
+            <div>
               <div class="check">
                 <input id="zgoda" name="zgoda" type="checkbox" value="tak" required aria-describedby="e-zgoda">
                 <label for="zgoda">Wyrażam zgodę na przetwarzanie moich danych osobowych w&nbsp;celu kontaktu i&nbsp;umówienia konsultacji. Szczegóły: <a href="polityka-prywatnosci.html">polityka prywatności</a>.&nbsp;<span class="req">*</span></label>
               </div>
               <p class="err" id="e-zgoda"></p>
             </div>
-            <div class="wide">
+            <div>
               <button class="btn" type="submit">Wyślij zgłoszenie</button>
               <p class="status" id="status" role="status" aria-live="polite"></p>
             </div>
           </form>
 
           <div class="done" id="done" role="status" tabindex="-1" hidden>
+            <svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" fill="#0a8040"/><path d="M25 43l12 12 23-26" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <h3>Zgłoszenie wysłane</h3>
             <p>Dziękuję. Oddzwonię w&nbsp;godzinach pracy i&nbsp;ustalimy termin bezpłatnej konsultacji.</p>
           </div>
         </div>
-
-        <aside class="card details" aria-labelledby="h-dane">
-          <h3 id="h-dane">Dane kontaktowe</h3>
-          <dl class="rows">
-            <div><dt>Telefon</dt><dd><a class="num" href="tel:+48531662974" data-phone>531&nbsp;662&nbsp;974</a></dd></div>
-            <div><dt>E-mail</dt><dd><a href="mailto:kontakt@example.pl">kontakt@example.pl</a></dd></div>
-            <div><dt>Adres</dt><dd>[ulica i numer], [kod pocztowy] [Miasto]</dd></div>
-            <div><dt>Obszar</dt><dd>[Miasto] i&nbsp;okolice</dd></div>
-            <div><dt>Pon.–pt.</dt><dd class="num">9:00–17:00</dd></div>
-          </dl>
-        </aside>
       </div>
     </section>
   </main>
 
+  <div class="street" aria-hidden="true"><canvas data-miasto="ulica"></canvas></div>
   <footer class="foot">
     <div class="wrap">
       <div class="foot-grid">
-        <p><strong>[Nazwa działalności]</strong><br>[ulica i numer], [kod pocztowy] [Miasto]<br>NIP <span class="num">[NIP]</span></p>
+        <p><strong>[Nazwa działalności]</strong><br>[ulica i numer], [kod pocztowy] Warszawa<br>NIP <span class="num">[NIP]</span></p>
         <div>
           <p>Pośrednik kredytowy wpisany do Rejestru Pośredników Kredytu Hipotecznego KNF pod nr <span class="num">[nr KNF]</span>. Działa jako powiązany pośrednik kredytowy na rzecz <span data-bank>Przykładowy Bank</span>.</p>
           <p>Treści na stronie mają charakter informacyjny i&nbsp;nie stanowią oferty w&nbsp;rozumieniu Kodeksu cywilnego. Decyzję o&nbsp;udzieleniu kredytu podejmuje bank.</p>
@@ -281,5 +289,6 @@
       </div>
     </div>
   </footer>
+  <div id="kurtyna" aria-hidden="true" hidden><svg viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 120V60h90V30h70v50h60V10h110v70h50V50h90v40h60V36h40V14h10V0h6v14h10v22h40v54h70V44h120v36h60V20l80-14v74h50V56h110v30h60V26h90v54h54V48h110v72z"/></svg><svg viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 120V60h90V30h70v50h60V10h110v70h50V50h90v40h60V36h40V14h10V0h6v14h10v22h40v54h70V44h120v36h60V20l80-14v74h50V56h110v30h60V26h90v54h54V48h110v72z"/></svg><span class="domek"><svg width="120" height="120" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path pathLength="1" d="M12 60 60 18l48 42M24 52v50h72V52"/><path pathLength="1" d="M48 102V70h24v32"/></svg><b>Tomasz Suski</b></span></div>
 </body>
 </html>
