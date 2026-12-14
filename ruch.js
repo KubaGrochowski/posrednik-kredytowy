@@ -14,6 +14,30 @@
   const route = $('trasa');
   const stops = [...route.querySelectorAll('li')];
   const photo = document.querySelector('.pic img');
+  if (!CALM) route.style.setProperty('--p', 0);
+
+  /* Tramwaj dogania przewijanie z opóźnieniem i zapala etap, gdy do niego dojedzie */
+  const tram = { goal: 0, now: 0, last: 0, moving: false };
+  const drive = () => {
+    if (tram.moving || tram.goal === tram.now) return;
+    tram.moving = true;
+    tram.last = performance.now();
+    const frame = (time) => {
+      const dt = Math.min(0.05, Math.max(0, (time - tram.last) / 1000));
+      tram.last = time;
+      const gap = tram.goal - tram.now;
+      // miękkie hamowanie i ograniczona prędkość, żeby etapy wchodziły po kolei
+      const move = gap * (1 - Math.exp(-dt * 2.8));
+      tram.now += Math.sign(move) * Math.min(Math.abs(move), dt * 0.55);
+      if (Math.abs(tram.goal - tram.now) < 0.0005) tram.now = tram.goal;
+      route.style.setProperty('--p', tram.now.toFixed(4));
+      const place = tram.now * route.firstElementChild.offsetHeight;
+      stops.forEach((stop) => stop.classList.toggle('on', stop.offsetTop + stop.offsetHeight / 2 <= place + 6));
+      if (tram.now === tram.goal) tram.moving = false;
+      else requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  };
 
   const onScroll = () => {
     const view = innerHeight;
@@ -34,14 +58,9 @@
       panel.style.setProperty('--in', Math.min(1, Math.max(0, (view - box.top) / (view * 0.62))).toFixed(3));
       panel.style.setProperty('--out', Math.min(1, Math.max(0, (view * 0.45 - box.bottom) / (view * 0.45))).toFixed(3));
     });
-    // tramwaj zjeżdża po torze i zapala kolejne etapy
     const rail = route.firstElementChild.getBoundingClientRect();
-    const line = view * 0.62;
-    route.style.setProperty('--p', Math.min(1, Math.max(0, (line - rail.top) / rail.height)).toFixed(4));
-    stops.forEach((stop) => {
-      const place = stop.getBoundingClientRect();
-      stop.classList.toggle('on', place.top + place.height / 2 < line + 12);
-    });
+    tram.goal = Math.min(1, Math.max(0, (view * 0.62 - rail.top) / rail.height));
+    drive();
     const box = photo.getBoundingClientRect();
     if (box.bottom > 0 && box.top < view) photo.style.setProperty('--y', `${((box.top + box.height / 2) / view - 0.5) * -34}px`);
   };

@@ -8,6 +8,7 @@
   --line: #dfe6e1;
   --soft: #b5c0b9;
   --error: #b3261e;
+  --glide: cubic-bezier(.45, .05, .15, 1);
   --pop: cubic-bezier(.3, 1.7, .5, 1);
   --out: cubic-bezier(.2, .9, .2, 1);
   --head: Anton, Impact, "Arial Narrow", sans-serif;
@@ -142,14 +143,14 @@ h1 span + span b { color: var(--lime); animation-delay: .42s; }
 .tor { position: absolute; left: 28px; top: 0; bottom: -34px; width: 4px; border-radius: 4px; background: #35413a; }
 .tor::before { content: ""; position: absolute; inset: 0; border-radius: 4px; background: var(--lime); transform: scaleY(var(--p)); transform-origin: 50% 0; }
 .tor span { position: absolute; z-index: 2; left: -20px; width: 44px; top: calc(var(--p) * 100%); margin-top: -26px; filter: drop-shadow(0 0 18px rgb(37 209 113 / .7)); }
-.nr { position: absolute; z-index: 1; left: -86px; top: 50%; width: 40px; height: 40px; margin-top: -20px; border-radius: 50%; display: grid; place-items: center; background: var(--lime); color: var(--ink); font: 400 19px/1 var(--head); box-shadow: 0 0 0 6px var(--ink); transition: background .3s, color .3s, transform .5s var(--pop); }
-.krok { position: relative; overflow: hidden; display: grid; grid-template-columns: 60px 1fr; gap: 26px; align-items: center; border: 1px solid #2e3832; border-radius: 20px; padding: 28px 34px; color: var(--ink); transition: color .35s .1s, transform .7s var(--out); }
-.krok::before { content: ""; position: absolute; inset: -1px; background: #fff; transition: clip-path .7s var(--out); clip-path: inset(0); }
+.nr { position: absolute; z-index: 1; left: -86px; top: 50%; width: 40px; height: 40px; margin-top: -20px; border-radius: 50%; display: grid; place-items: center; background: var(--lime); color: var(--ink); font: 400 19px/1 var(--head); box-shadow: 0 0 0 6px var(--ink); transition: background .5s, color .5s, transform .8s var(--pop); }
+.krok { position: relative; overflow: hidden; display: grid; grid-template-columns: 60px 1fr; gap: 26px; align-items: center; border: 1px solid #2e3832; border-radius: 20px; padding: 28px 34px; color: var(--ink); transition: color .5s .2s, transform 1.2s var(--glide); }
+.krok::before { content: ""; position: absolute; inset: -1px; background: #fff; transition: clip-path 1s var(--glide); clip-path: inset(0); }
 .krok > * { position: relative; }
 .krok .ic { width: 60px; height: 60px; stroke-width: 2.4; }
-.krok .ic > * { transition: stroke-dashoffset 1s .25s ease-out, stroke .3s; }
+.krok .ic > * { transition: stroke-dashoffset 1.3s .5s ease-in-out, stroke .5s .2s; }
 .krok h3 { font-size: 28px; }
-.krok p { margin-top: 6px; color: var(--muted); transition: color .35s .1s; }
+.krok p { margin-top: 6px; color: var(--muted); transition: color .5s .25s; }
 /* zanim tramwaj dojedzie do przystanku */
 .anim .trasa li:not(.on) .krok { color: #fff; transform: translateX(46px); }
 .anim .trasa li:not(.on) .krok::before { clip-path: inset(0 100% 0 0); }
