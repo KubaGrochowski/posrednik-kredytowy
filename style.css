@@ -82,7 +82,7 @@ h2 { font-size: clamp(36px, 4.4vw, 60px); }
 .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 58% 46% at 50% 45%, rgb(12 15 13 / .8), rgb(12 15 13 / .52) 55%, transparent), linear-gradient(rgb(12 15 13 / .5), transparent 22%); }
 .hero .wrap { position: relative; z-index: 1; transform: translateY(calc(var(--p) * 130px)) scale(calc(1 - var(--p) * .12)); opacity: calc(1 - var(--p) * 1.5); }
-h1 { font-size: clamp(38px, min(10.4vw, 13svh), 118px); line-height: 1.1; }
+h1 { font-size: clamp(34px, min(9.4vw, 13svh), 112px); line-height: 1.1; }
 h1 span { display: block; overflow: hidden; padding-top: .2em; margin-top: -.2em; }
 h1 b { display: block; font-weight: 400; animation: up .9s .25s var(--out) both; }
 h1 span + span b { color: var(--lime); animation-delay: .42s; }
