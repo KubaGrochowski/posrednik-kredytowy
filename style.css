@@ -132,8 +132,6 @@ h1 span + span b { color: var(--lime); animation-delay: .42s; }
 .ticks svg { position: absolute; left: 0; top: 3px; }
 .ticks path { stroke-dasharray: 20; }
 
-/* ---------- Ciemne sekcje rozsuwają się przy przewijaniu ---------- */
-.anim [data-panel] { --in: 0; clip-path: inset(0 calc((1 - var(--in)) * 7%) 0 round calc((1 - var(--in)) * 56px)); }
 
 /* ---------- Przebieg ---------- */
 .steps-bg { background: radial-gradient(circle at 18% 0, #0c4a2a, transparent 46%) var(--ink); }

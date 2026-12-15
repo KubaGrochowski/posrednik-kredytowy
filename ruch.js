@@ -9,7 +9,6 @@
   const header = document.querySelector('.top');
   const menu = $('menu');
   const marks = [...menu.querySelectorAll('a')].map((link) => [link, document.querySelector(link.hash)]);
-  const panels = [...document.querySelectorAll('[data-panel]')];
   const hero = $('start');
   const route = $('trasa');
   const stops = [...route.querySelectorAll('li')];
@@ -50,14 +49,8 @@
       if (link === active) link.setAttribute('aria-current', 'true'); else link.removeAttribute('aria-current');
     });
     if (CALM) return;
-    // nagłówek hero odpływa, ciemne sekcje rozsuwają się do pełnej szerokości
+    // nagłówek hero odpływa przy przewijaniu
     hero.style.setProperty('--p', Math.min(1, scrollY / hero.offsetHeight).toFixed(3));
-    panels.forEach((panel) => {
-      const box = panel.getBoundingClientRect();
-      if (box.top > view || box.bottom < 0) return;
-      panel.style.setProperty('--in', Math.min(1, Math.max(0, (view - box.top) / (view * 0.62))).toFixed(3));
-      panel.style.setProperty('--out', Math.min(1, Math.max(0, (view * 0.45 - box.bottom) / (view * 0.45))).toFixed(3));
-    });
     const rail = route.firstElementChild.getBoundingClientRect();
     tram.goal = Math.min(1, Math.max(0, (view * 0.62 - rail.top) / rail.height));
     drive();
